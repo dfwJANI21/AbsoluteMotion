@@ -4,6 +4,7 @@ import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
 import Viewer, { modelUrl } from "./Viewer";
+import ScrollFilm from "./ScrollFilm";
 import SplitText from "./SplitText";
 import "@fontsource/barlow-condensed/latin-700.css";
 import "@fontsource/space-mono/latin-400.css";
@@ -44,11 +45,16 @@ const chapters = [
     copy: "A twin-turbo V8 delivers 1,600 hp on E85 through a nine-speed Light Speed Transmission.",
   },
 ];
+const arrivals = [0, 3.7, 7.95, 11.65];
+const departures = [2.25, 5.85, 10.35];
+const duration = 15;
 const media = (name) => import.meta.env.BASE_URL + "media/" + name + ".webp";
 function App() {
   const root = useRef(null),
     controller = useRef(null),
     trigger = useRef(null);
+  const clock = useRef(0), seek = useRef(null);
+  const [filmFailed, setFilmFailed] = useState(false);
   const state = useRef({ ...chapters[0], step: 0 });
   const [active, setActive] = useState(0),
     [viewer, setViewer] = useState("loading");
@@ -61,51 +67,42 @@ function App() {
       const panels = gsap.utils.toArray(".panel", root.current);
       const posters = gsap.utils.toArray(".model img", root.current);
       const values = state.current;
+      const caption = root.current.querySelector(".caption");
+      const clamp = gsap.utils.clamp(0, 1);
+      const ease = gsap.parseEase("power2.inOut");
       const paint = () => {
-        const id = Math.round(values.step);
-        const blend = Math.abs(id - values.step);
-        const pose = reduced ? chapters[id] : values;
-        gsap.set(stage, {
-          x: pose.x * innerWidth * (innerWidth < 700 ? 0.003 : 0.01),
-        });
-        controller.current?.(pose);
+        const time = clock.current;
+        let i = departures.findIndex(end => time < end);
+        if (i === -1) i = chapters.length - 1;
+        const from = Math.max(0, i - 1);
+        const u = i === 0 ? 1 : clamp((time - departures[from]) / (arrivals[i] - departures[from]));
+        const id = u < .5 ? from : i;
+        const t = reduced ? Number(u >= .5) : ease(u);
+        for (const key of ["angle", "zoom", "x"]) {
+          values[key] = gsap.utils.interpolate(chapters[from][key], chapters[i][key], t);
+        }
+        // Approach the rear arch on the long crossing, then pull back to the fins.
+        const sweep = reduced ? 0 : Math.sin(Math.PI * t);
+        values.zoom *= 1 - sweep * (i === 2 ? .52 : .12);
+        gsap.set(stage, { x: values.x * innerWidth * (innerWidth < 700 ? .004 : .01),
+          rotation: sweep * (i === 2 ? -3 : 1.5) });
+        controller.current?.(values);
+        seek.current?.();
         setActive(id);
-        panels.forEach((p, i) => {
-          p.inert = i !== id;
-          gsap.set(p, {
-            autoAlpha: i === id ? 1 - blend * 2 : 0,
-            y: reduced ? 0 : (id - values.step) * 32,
-          });
+        panels.forEach((p, n) => {
+          const enter = n === 0 ? 1 : clamp((time - arrivals[n] + .13) / .52);
+          const exit = n === 3 ? 0 : clamp((time - departures[n] + .44) / .5);
+          const alpha = reduced ? Number(n === id) : enter * (1 - exit);
+          p.inert = alpha < .5;
+          gsap.set(p, {autoAlpha: alpha, y: reduced ? 0 : (1-enter)*32-exit*42});
         });
-        posters.forEach((p, i) => gsap.set(p, { opacity: i === id ? 1 : 0 }));
+        gsap.set(caption, {autoAlpha: 1 - clamp((time-1.7)/.5)});
+        posters.forEach((p, n) => gsap.set(p, {opacity: n === id ? 1 : 0}));
       };
-      const tl = gsap.timeline({
-        onUpdate: paint,
-        scrollTrigger: {
-          trigger: root.current,
-          start: "top top",
-          end: "bottom bottom",
-          scrub: reduced ? true : 0.38,
-          invalidateOnRefresh: true,
-          onRefresh: paint,
-        },
-      });
+      const tl = gsap.to(clock, {current: duration, ease: "none", onUpdate: paint,
+        scrollTrigger: {trigger: root.current, start: "top top", end: "bottom bottom",
+          scrub: reduced ? true : .22, invalidateOnRefresh: true, onRefresh: paint}});
       trigger.current = tl.scrollTrigger;
-      chapters.slice(1).forEach((p, i) => {
-        tl.to(
-          values,
-          {
-            angle: p.angle,
-            x: p.x,
-            zoom: p.zoom,
-            step: i + 1,
-            duration: 0.62,
-            ease: "power2.inOut",
-          },
-          i + 0.38,
-        );
-      });
-      tl.to({}, { duration: 0.35 }, 3);
       paint();
       return () => {
         trigger.current = null;
@@ -117,7 +114,7 @@ function App() {
     const st = trigger.current;
     if (st)
       window.scrollTo({
-        top: st.start + ((st.end - st.start) * i) / 3.35,
+        top: st.start + ((st.end - st.start) * (arrivals[i] + (i ? .65 : 0))) / duration,
         behavior: reduced ? "instant" : "smooth",
       });
   }
@@ -130,6 +127,7 @@ function App() {
           aria-label="Jesko Absolut model chapters"
         >
           <div className="stage">
+            {!reduced && !filmFailed && <ScrollFilm clock={clock} seek={seek} hidden={viewer === "ready"} onFailure={() => setFilmFailed(true)} />}
             <header>
               <button
                 className="wordmark"
@@ -175,7 +173,7 @@ function App() {
                 )}
               </div>
             ))}
-            <div className={"model " + (viewer === "ready" ? "live" : "")}>
+            <div className={"model " + (viewer === "ready" ? "live" : reduced || filmFailed ? "" : "film-active")}>
               {chapters.map((c) => (
                 <img key={c.image} alt="" src={media(c.image)} />
               ))}
@@ -200,8 +198,8 @@ function App() {
                 {viewer === "ready"
                   ? "Live 3D"
                   : viewer === "loading"
-                    ? "Loading 3D"
-                    : "Still views"}
+                    ? "Scroll to explore ↓"
+                    : "Scroll to explore ↓"}
               </span>
             </div>
             <nav aria-label="Model chapters">
