@@ -1,12 +1,12 @@
-import React, { useRef, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import { createRoot } from "react-dom/client";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
 import ScrollFilm from "./ScrollFilm";
-import "@fontsource/instrument-serif/latin-400-italic.css";
+import "@fontsource/michroma/latin-400.css";
 import "@fontsource/space-grotesk/latin-500.css";
-import "@fontsource/barlow-condensed/latin-700.css";
+
 import "@fontsource/space-mono/latin-400.css";
 import "./style.css";
 
@@ -48,12 +48,24 @@ function App() {
     trigger = useRef(null);
   const [active, setActive] = useState(0),
     [failed, setFailed] = useState(false);
+  const [menu, setMenu] = useState(false),
+    [preview, setPreview] = useState(0);
+  const indexButton = useRef(null);
+  useEffect(() => {
+    if (!menu) return;
+    const close = (e) => {
+      if (e.key === "Escape") {
+        setMenu(false);
+        indexButton.current?.focus();
+      }
+    };
+    document.addEventListener("keydown", close);
+    return () => document.removeEventListener("keydown", close);
+  }, [menu]);
   const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   useGSAP(
     () => {
       const panels = Array.from(root.current.querySelectorAll(".panel"));
-      const buttons = root.current.querySelectorAll("nav button");
-      const cue = root.current.querySelector(".scroll-cue");
       if (!reduced) {
         gsap.fromTo(
           document.querySelector("#specs figure img"),
@@ -82,15 +94,9 @@ function App() {
           (fraction < 0.58 ? fraction / 0.58 : 1 + (fraction - 0.58) / 0.42);
         clock.current = filmTime(Math.min(1, key / 7));
         seek.current?.();
-        gsap.set(cue, { autoAlpha: 1 - gsap.utils.clamp(0, 1, time * 4) });
+
         const id = Math.min(3, Math.floor(time + 0.12));
         setActive(id);
-        buttons.forEach((button, i) =>
-          button.style.setProperty(
-            "--fill",
-            gsap.utils.clamp(0, 1, (time - i) / (i === 3 ? 0.58 : 1)),
-          ),
-        );
         panels.forEach((panel, i) => {
           const phase = time - i;
           const enter =
@@ -155,28 +161,74 @@ function App() {
             <div className="shade" />
             <header>
               <button className="wordmark" onClick={() => jump(0)}>
-                <span className="brand-mark" aria-hidden="true">
-                  <i />
-                  <i />
-                  <i />
-                </span>
                 Absolute Motion
               </button>
-              <a href="#specs">
-                Specifications <span aria-hidden="true">↗</span>
-              </a>
+              <button
+                className="index-toggle"
+                ref={indexButton}
+                aria-expanded={menu}
+                aria-controls="shot-index"
+                onClick={() => {
+                  setPreview(active);
+                  setMenu(!menu);
+                }}
+              >
+                {menu ? "Close" : "Index"}{" "}
+                <span aria-hidden="true">{menu ? "−" : "+"}</span>
+              </button>
             </header>
+            {menu && (
+              <button
+                className="dismiss"
+                aria-label="Close shot index"
+                onClick={() => setMenu(false)}
+              />
+            )}
+            <nav id="shot-index" aria-label="Film chapters" hidden={!menu}>
+              <img
+                className="index-preview"
+                src={media(chapters[preview].poster)}
+                alt=""
+              />
+              {chapters.map((c, i) => (
+                <button
+                  key={c.name}
+                  onPointerEnter={() => setPreview(i)}
+                  onFocus={() => setPreview(i)}
+                  aria-current={i === active ? "step" : undefined}
+                  onClick={() => {
+                    jump(i);
+                    setMenu(false);
+                    indexButton.current.focus();
+                  }}
+                >
+                  <small>0{i + 1}</small>
+                  <span>{c.name}</span>
+                  <i aria-hidden="true">↗</i>
+                </button>
+              ))}
+              <a href="#specs" onClick={() => setMenu(false)}>
+                Specifications ↘
+              </a>
+            </nav>
             {chapters.map((c, i) => (
               <div key={c.name} className={"panel shot-" + i}>
                 <p className="kicker">{i === 0 ? "KOENIGSEGG" : c.name}</p>
                 {i === 0 ? (
                   <h1 aria-label="Jesko Absolut">
-                    <span className="mask">
-                      <span className="hero-word">Jesko</span>
-                    </span>{" "}
-                    <span className="mask">
-                      <i className="hero-word signature">Absolut</i>
-                    </span>
+                    {["JESKO", "ABSOLUT"].map((word) => (
+                      <span
+                        className="title-half"
+                        aria-hidden="true"
+                        key={word}
+                      >
+                        {Array.from(word).map((ch, k) => (
+                          <span className="glyph" style={{ "--i": k }} key={k}>
+                            {ch}
+                          </span>
+                        ))}
+                      </span>
+                    ))}
                   </h1>
                 ) : (
                   <>
@@ -190,22 +242,42 @@ function App() {
                 )}
               </div>
             ))}
-            <span className="scroll-cue">
-              Scroll to explore <span aria-hidden="true">↓</span>
-            </span>
-            <nav aria-label="Film chapters">
-              {chapters.map((c, i) => (
-                <button
-                  key={c.name}
-                  onClick={() => jump(i)}
-                  aria-current={i === active ? "step" : undefined}
-                >
-                  <span className="rail" aria-hidden="true" />
-                  <em>0{i + 1}</em>
-                  {c.name}
-                </button>
-              ))}
-            </nav>
+            <button
+              className="next-shot"
+              aria-label={
+                active < 3
+                  ? "Next shot: " + chapters[active + 1].name
+                  : "View specifications"
+              }
+              onPointerMove={(e) => {
+                if (e.pointerType === "mouse" && !reduced) {
+                  const r = e.currentTarget.getBoundingClientRect();
+                  e.currentTarget.style.setProperty(
+                    "--mx",
+                    (e.clientX - r.left - r.width / 2) * 0.22 + "px",
+                  );
+                  e.currentTarget.style.setProperty(
+                    "--my",
+                    (e.clientY - r.top - r.height / 2) * 0.22 + "px",
+                  );
+                }
+              }}
+              onPointerLeave={(e) => {
+                e.currentTarget.style.removeProperty("--mx");
+                e.currentTarget.style.removeProperty("--my");
+              }}
+              onClick={() =>
+                active < 3
+                  ? jump(active + 1)
+                  : document
+                      .getElementById("specs")
+                      .scrollIntoView({
+                        behavior: reduced ? "instant" : "smooth",
+                      })
+              }
+            >
+              <span aria-hidden="true">↓</span>
+            </button>
           </div>
         </section>
         <section id="specs">
@@ -248,10 +320,6 @@ function App() {
           </div>
         </section>
       </main>
-      <footer>
-        <span className="footer-brand">Absolute Motion</span>
-        <button onClick={() => jump(0)}>Back to top ↑</button>
-      </footer>
     </>
   );
 }
