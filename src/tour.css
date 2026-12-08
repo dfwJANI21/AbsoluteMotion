@@ -1,0 +1,58 @@
+.bodywork,.powertrain,.nameplate {padding:clamp(64px,8vw,150px) var(--edge);}
+.bodywork {background:#111518;color:#edece5;}
+.tour-title,.legacy-type h2 {margin:0;font:300 clamp(52px,8.4vw,156px)/1 Manrope,sans-serif;letter-spacing:-.075em;}
+.tour-title em,.legacy-type em {font:400 1.12em/.9 "Instrument Serif",Georgia,serif;letter-spacing:-.045em;}
+.tour-label,.dial-axis,.legacy-photo figcaption {font:400 11px/1.4 "Space Mono",monospace;letter-spacing:.06em;text-transform:uppercase;}
+.study-layout {display:grid;grid-template-columns:minmax(0,1.65fr) minmax(0,1fr);gap:7vw;margin-top:5vw;}
+.study-plates {position:sticky;top:12svh;height:76svh;overflow:hidden;background:#0a0d0e;}
+.study-layer {position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:48% center;}
+.study-note {display:flex;min-height:88svh;flex-direction:column;align-items:flex-start;justify-content:center;gap:18px;padding-block:38px;}
+.study-note h3,.power-copy h3 {font:400 clamp(43px,4.7vw,90px)/1.03 "Instrument Serif",Georgia,serif;letter-spacing:-.035em;margin:0;}
+.study-note > p:last-child,.power-copy p,.legacy-type > p:last-child {max-width:34ch;font:300 clamp(17px,1.35vw,24px)/1.5 Manrope,sans-serif;}
+.study-crop {width:min(80%,320px);aspect-ratio:1.75;perspective:600px;margin:0 0 12px;}
+.study-crop img {display:block;width:100%;height:100%;object-fit:cover;object-position:var(--crop);clip-path:inset(0);transform:rotateY(var(--tilt,0deg));transition:transform .3s;}
+.study-crop img {object-fit:none;object-position:var(--crop);}
+.powertrain {background:#e2a583;color:#251b16;}
+.power-layout {display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:8vw;align-items:center;margin:6vw auto 0;}
+.instrument {position:relative;max-width:720px;width:100%;}
+.instrument svg {display:block;width:100%;height:auto;}
+.dial-number {position:absolute;inset:36% 0 auto;text-align:center;font:400 clamp(52px,8.8vw,158px)/.93 "Instrument Serif",Georgia,serif;letter-spacing:-.045em;}
+.dial-number small {display:block;letter-spacing:.06em;font:500 clamp(14px,1.4vw,24px)/1.5 "Barlow Condensed",sans-serif;text-transform:uppercase;}
+.dial-axis {display:flex;justify-content:space-between;align-items:center;border-top:1px solid #422a2466;padding-top:10px;}
+.dial-marker {transform-origin:220px 212px;transition:transform .72s cubic-bezier(.22,.7,.22,1);}
+.mode-switch {display:flex;flex-wrap:wrap;gap:6px 16px;margin-bottom:25px;}
+.mode-switch button {border-bottom:1px solid transparent;min-height:44px;}
+.mode-switch button[aria-pressed=true] {border-color:currentColor;}
+.power-copy {min-height:12em;}
+.power-copy p {margin-top:18px;}
+#specs .spec-data > a {display:inline-block;margin-top:24px;}
+.nameplate {background:#172023;color:#f4efe4;display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:3vw 5vw;align-items:center;}
+.legacy-type h2 {margin:25px 0;}
+.legacy-photo {position:relative;overflow:hidden;aspect-ratio:1.12;}
+.legacy-photo img {width:100%;height:100%;object-fit:cover;}
+.legacy-photo figcaption {position:absolute;bottom:0;left:0;padding:30px 18px 15px;width:100%;background:linear-gradient(transparent,#111c);}
+.replay-film {justify-self:start;border-bottom:1px solid #ffffff70;padding:10px 0;}
+.replay-film span {margin-left:24px;}
+@media (min-width:761px) and (min-height:550px) and (prefers-reduced-motion:no-preference) {
+ .study-layer:not(:first-child) {clip-path:inset(100% 0 0);}
+}
+@media (max-width:760px),(max-height:549px),(prefers-reduced-motion:reduce) {
+ .study-plates {display:none;}
+ .study-layout {display:block;}
+ .study-note {min-height:auto;margin-top:35px;padding:0 0 30px;gap:10px;}
+ .study-crop {width:100%;max-width:none;aspect-ratio:1.9;}
+ .study-crop img {object-fit:cover;}
+}
+@media (max-width:760px) {
+ .power-layout,.nameplate {grid-template-columns:minmax(0,1fr);gap:36px;}
+ .power-layout {margin-top:38px;}
+ .power-copy {min-height:9em;}
+ .dial-number {font-size:clamp(70px,16vw,112px);}
+ .legacy-photo {aspect-ratio:1.44;}
+}
+@media (prefers-reduced-motion:reduce) {
+ .study-crop img {transform:none;}
+}
+.legacy-mask {position:absolute;inset:0;display:grid;place-items:center;background:#ece9de;}
+.legacy-mask span {font:300 clamp(70px,14vw,260px)/1 Manrope,sans-serif;letter-spacing:-.09em;background-position:center;background-size:cover;background-clip:text;color:transparent;}
+@media (prefers-reduced-motion:reduce) {.legacy-mask {display:none;}}

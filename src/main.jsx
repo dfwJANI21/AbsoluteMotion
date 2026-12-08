@@ -7,6 +7,7 @@ import Lenis from "lenis";
 import "lenis/dist/lenis.css";
 import "@fontsource/instrument-serif/latin-400.css";
 import "@fontsource/barlow-condensed/latin-500.css";
+import GrandTour from "./GrandTour";
 import EngineeringStory from "./EngineeringStory";
 import ScrollFilm from "./ScrollFilm";
 import "@fontsource/michroma/latin-400.css";
@@ -174,7 +175,7 @@ function App() {
   return (
     <>
       <main>
-        <section className="journey" ref={root} aria-label="Jesko Absolut film">
+        <section id="film" className="journey" ref={root} aria-label="Jesko Absolut film">
           <div className="stage">
             <img
               className="film-poster"
@@ -238,6 +239,9 @@ function App() {
                 </button>
               ))}
               <a href="#aerodynamic-study" onClick={() => setMenu(false)}>Airflow study ↘</a>
+              <a href="#bodywork" onClick={() => setMenu(false)}>Bodywork studies ↘</a>
+              <a href="#powertrain" onClick={() => setMenu(false)}>Powertrain ↘</a>
+              <a href="#legacy" onClick={() => setMenu(false)}>The name Jesko ↘</a>
               <a href="#specs" onClick={() => setMenu(false)}>
                 Specifications ↘
               </a>
@@ -323,6 +327,7 @@ function App() {
           </div>
         </section>
         <EngineeringStory />
+        <GrandTour>
         <section id="specs">
           <p className="kicker">
             <b />
@@ -351,17 +356,13 @@ function App() {
                   </div>
                 ))}
               </dl>
-              <p className="legacy">
-                The Jesko takes its name from Jesko von Koenigsegg, father of
-                founder Christian von Koenigsegg. The Absolut pairs that family
-                name with a single engineering ambition: straight-line speed.
-              </p>
               <a href="https://www.koenigsegg.com/model/jesko-absolut">
                 Manufacturer specifications ↗
               </a>
             </div>
           </div>
         </section>
+        </GrandTour>
       </main>
     </>
   );
