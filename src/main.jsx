@@ -4,7 +4,8 @@ import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
 import ScrollFilm from "./ScrollFilm";
-import SplitText from "./SplitText";
+import "@fontsource/instrument-serif/latin-400-italic.css";
+import "@fontsource/space-grotesk/latin-500.css";
 import "@fontsource/barlow-condensed/latin-700.css";
 import "@fontsource/space-mono/latin-400.css";
 import "./style.css";
@@ -15,20 +16,23 @@ const chapters = [
   {
     name: "Aerodynamics",
     poster: "profile",
-    title: "Shaped by air.",
-    copy: "A drag coefficient of 0.278 Cd. Every contour guides air along the body.",
+    title: "0.278",
+    unit: "Cd",
+    copy: "A low drag coefficient starts with the profile. Air follows the roofline and slips past the rear wheels.",
   },
   {
     name: "Tail design",
     poster: "tail",
-    title: "The long tail.",
+    title: "Long",
+    unit: "tail.",
     copy: "An extended rear body gives the air a cleaner exit.",
   },
   {
     name: "Speed",
     poster: "speed",
-    title: "Built for speed.",
-    copy: "A 5.0-litre twin-turbo V8 delivers 1,600 hp on E85.",
+    title: "1,600",
+    unit: "hp",
+    copy: "Peak output on E85, delivered by the 5.0-litre twin-turbo V8.",
   },
 ];
 // Stage time is in scroll units. Longer holds give the side and tail shots
@@ -48,6 +52,24 @@ function App() {
   useGSAP(
     () => {
       const panels = Array.from(root.current.querySelectorAll(".panel"));
+      const buttons = root.current.querySelectorAll("nav button");
+      const cue = root.current.querySelector(".scroll-cue");
+      if (!reduced) {
+        gsap.fromTo(
+          document.querySelector("#specs figure img"),
+          { scale: 1.12 },
+          {
+            scale: 1,
+            ease: "none",
+            scrollTrigger: {
+              trigger: document.getElementById("specs"),
+              start: "top bottom",
+              end: "center center",
+              scrub: true,
+            },
+          },
+        );
+      }
       const cursor = { u: 0 };
       function paint() {
         const time = cursor.u;
@@ -60,8 +82,15 @@ function App() {
           (fraction < 0.58 ? fraction / 0.58 : 1 + (fraction - 0.58) / 0.42);
         clock.current = filmTime(Math.min(1, key / 7));
         seek.current?.();
+        gsap.set(cue, { autoAlpha: 1 - gsap.utils.clamp(0, 1, time * 4) });
         const id = Math.min(3, Math.floor(time + 0.12));
         setActive(id);
+        buttons.forEach((button, i) =>
+          button.style.setProperty(
+            "--fill",
+            gsap.utils.clamp(0, 1, (time - i) / (i === 3 ? 0.58 : 1)),
+          ),
+        );
         panels.forEach((panel, i) => {
           const phase = time - i;
           const enter =
@@ -69,6 +98,8 @@ function App() {
           const exit =
             i === 3 ? 0 : gsap.utils.clamp(0, 1, (phase - 0.56) / 0.21);
           const opacity = reduced ? Number(i === id) : enter * (1 - exit);
+          panel.style.setProperty("--reveal", reduced ? 1 : enter);
+          panel.style.setProperty("--leave", reduced ? 0 : exit);
           panel.inert = opacity < 0.45;
           gsap.set(panel, {
             autoAlpha: opacity,
@@ -124,35 +155,44 @@ function App() {
             <div className="shade" />
             <header>
               <button className="wordmark" onClick={() => jump(0)}>
-                ABSOLUTE MOTION
+                <span className="brand-mark" aria-hidden="true">
+                  <i />
+                  <i />
+                  <i />
+                </span>
+                Absolute Motion
               </button>
-              <a href="#specs">Specifications ↗</a>
+              <a href="#specs">
+                Specifications <span aria-hidden="true">↗</span>
+              </a>
             </header>
             {chapters.map((c, i) => (
               <div key={c.name} className={"panel shot-" + i}>
                 <p className="kicker">{i === 0 ? "KOENIGSEGG" : c.name}</p>
                 {i === 0 ? (
-                  <h1>
-                    {reduced ? (
-                      c.title
-                    ) : (
-                      <SplitText
-                        tag="span"
-                        text={c.title}
-                        trigger="load"
-                        delay={30}
-                        duration={0.65}
-                      />
-                    )}
+                  <h1 aria-label="Jesko Absolut">
+                    <span className="mask">
+                      <span className="hero-word">Jesko</span>
+                    </span>{" "}
+                    <span className="mask">
+                      <i className="hero-word signature">Absolut</i>
+                    </span>
                   </h1>
                 ) : (
                   <>
-                    <h2>{c.title}</h2>
+                    <h2 className="mask">
+                      <span className="feature-title">
+                        {c.title} <i>{c.unit}</i>
+                      </span>
+                    </h2>
                     <p className="copy">{c.copy}</p>
                   </>
                 )}
               </div>
             ))}
+            <span className="scroll-cue">
+              Scroll to explore <span aria-hidden="true">↓</span>
+            </span>
             <nav aria-label="Film chapters">
               {chapters.map((c, i) => (
                 <button
@@ -160,6 +200,7 @@ function App() {
                   onClick={() => jump(i)}
                   aria-current={i === active ? "step" : undefined}
                 >
+                  <span className="rail" aria-hidden="true" />
                   <em>0{i + 1}</em>
                   {c.name}
                 </button>
@@ -173,30 +214,42 @@ function App() {
             ENGINEERING
           </p>
           <h2>Specifications</h2>
-          <dl>
-            {[
-              ["Engine", "5.0 L twin-turbo V8"],
-              ["Power on E85", "1,600 hp"],
-              ["Transmission", "9-speed LST"],
-              ["Drag coefficient", "0.278 Cd"],
-            ].map(([key, v]) => (
-              <div key={key}>
-                <dt>{key}</dt>
-                <dd>{v}</dd>
-              </div>
-            ))}
-          </dl>
-          <p className="legacy">
-            The Jesko takes its name from Jesko von Koenigsegg, father of
-            founder Christian von Koenigsegg. The Absolut pairs that family name
-            with a single engineering ambition: straight-line speed.
-          </p>
-          <a href="https://www.koenigsegg.com/model/jesko-absolut">
-            Manufacturer specifications ↗
-          </a>
+          <div className="spec-layout">
+            <figure>
+              <img
+                src={media("profile")}
+                alt="Side profile of the black Jesko under studio lights"
+                loading="lazy"
+              />
+            </figure>
+            <div className="spec-data">
+              <dl>
+                {[
+                  ["Engine", "5.0 L twin-turbo V8"],
+                  ["Power on E85", "1,600 hp"],
+                  ["Transmission", "9-speed LST"],
+                  ["Drag coefficient", "0.278 Cd"],
+                ].map(([key, v]) => (
+                  <div key={key}>
+                    <dt>{key}</dt>
+                    <dd>{v}</dd>
+                  </div>
+                ))}
+              </dl>
+              <p className="legacy">
+                The Jesko takes its name from Jesko von Koenigsegg, father of
+                founder Christian von Koenigsegg. The Absolut pairs that family
+                name with a single engineering ambition: straight-line speed.
+              </p>
+              <a href="https://www.koenigsegg.com/model/jesko-absolut">
+                Manufacturer specifications ↗
+              </a>
+            </div>
+          </div>
         </section>
       </main>
       <footer>
+        <span className="footer-brand">Absolute Motion</span>
         <button onClick={() => jump(0)}>Back to top ↑</button>
       </footer>
     </>

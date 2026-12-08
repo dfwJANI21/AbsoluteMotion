@@ -277,3 +277,296 @@ footer button {
     scroll-behavior: auto;
   }
 }
+
+/* The film uses cool studio light. The chapter playhead borrows its red from
+   the tail lamps, while the display italic carries through to the data sheet. */
+:root {
+  --grotesk: "Space Grotesk", Arial, sans-serif;
+  --serif: "Instrument Serif", Georgia, serif;
+  --signal: #ff7c64;
+}
+body {
+  font-family: var(--grotesk);
+}
+header {
+  height: 76px;
+  border-bottom-color: #ffffff35;
+}
+.wordmark,
+.footer-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  font: 500 clamp(18px, 1.6vw, 27px) var(--grotesk);
+  letter-spacing: -0.065em;
+}
+.brand-mark {
+  display: inline-flex;
+  align-items: flex-end;
+  gap: 3px;
+  transform: skewX(-20deg);
+}
+.brand-mark i {
+  height: 16px;
+  width: 4px;
+  background: currentColor;
+}
+.brand-mark i:nth-child(2) {
+  height: 22px;
+}
+.brand-mark i:last-child {
+  height: 12px;
+}
+header a {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 44px;
+}
+header a span {
+  font-size: 19px;
+  transition: transform 0.25s;
+}
+header a:hover span {
+  transform: translate(2px, -2px);
+}
+.shade {
+  background: linear-gradient(
+    180deg,
+    #07090dbd,
+    transparent 41%,
+    transparent 62%,
+    #08090deb
+  );
+}
+.panel {
+  top: clamp(94px, 14svh, 158px);
+}
+.kicker {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 11px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+.kicker:before {
+  content: "";
+  width: 28px;
+  height: 1px;
+  background: currentColor;
+}
+.shot-2 .kicker {
+  justify-content: flex-end;
+}
+h1 {
+  display: flex;
+  align-items: baseline;
+  gap: 0.16em;
+  font: 500 clamp(64px, 10.6vw, 180px)/1 var(--grotesk);
+  letter-spacing: -0.085em;
+}
+.mask {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: bottom;
+  padding: 0 0.07em 0.09em 0;
+  margin-bottom: -0.09em;
+}
+.hero-word,
+.feature-title {
+  display: inline-block;
+}
+.signature,
+.feature-title i {
+  font-family: var(--serif);
+  font-weight: 400;
+  letter-spacing: -0.045em;
+}
+.signature {
+  font-size: 1.14em;
+  line-height: 0.89;
+}
+.panel h2 {
+  font: 500 clamp(66px, 7.8vw, 135px)/1 var(--grotesk);
+  letter-spacing: -0.075em;
+}
+.feature-title {
+  transform: translateY(
+    calc((1 - var(--reveal, 1)) * 110% - var(--leave, 0) * 80%)
+  );
+}
+.feature-title i {
+  font-size: 0.74em;
+}
+.copy {
+  font-family: var(--grotesk);
+  font-size: clamp(15px, 1.16vw, 20px);
+  max-width: 31ch;
+  transform: translateY(calc((1 - var(--reveal, 1)) * 16px));
+}
+nav {
+  bottom: 24px;
+  gap: clamp(12px, 2vw, 32px);
+}
+nav button,
+nav button[aria-current] {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  border: 0;
+  min-height: 50px;
+  font: 500 15px var(--grotesk);
+  color: #c7c7c7;
+}
+nav button[aria-current] {
+  color: white;
+}
+nav em {
+  color: inherit;
+  font-style: normal;
+  margin: 0;
+}
+.rail {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  background: #ffffff45;
+}
+.rail:after {
+  content: "";
+  display: block;
+  height: 100%;
+  background: var(--signal);
+  transform-origin: left;
+  transform: scaleX(var(--fill, 0));
+}
+nav button[aria-current] em {
+  color: var(--signal);
+}
+#specs h2 {
+  font: italic 400 clamp(68px, 10vw, 166px)/1 var(--serif);
+  letter-spacing: -0.05em;
+}
+.spec-layout {
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  gap: clamp(28px, 6vw, 112px);
+  align-items: center;
+  margin-top: 42px;
+}
+.spec-layout figure {
+  margin: 0;
+  overflow: hidden;
+  background: #12171b;
+}
+.spec-layout img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1.35;
+  object-fit: cover;
+  object-position: 35% 50%;
+}
+dl {
+  display: block;
+  margin: 0;
+}
+dl div {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 16px 0;
+}
+dd {
+  font: 500 clamp(18px, 2vw, 36px) var(--grotesk);
+  letter-spacing: -0.065em;
+  margin: 0;
+  text-align: right;
+}
+.legacy {
+  line-height: 1.5;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .hero-word {
+    animation: title-rise 0.85s cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+  .signature {
+    animation-delay: 0.13s;
+  }
+  @keyframes title-rise {
+    from {
+      transform: translateY(105%) rotate(4deg);
+    }
+    to {
+      transform: translateY(0) rotate(0);
+    }
+  }
+}
+@media (max-width: 700px) {
+  header {
+    height: 58px;
+  }
+  .panel {
+    top: max(84px, 13svh);
+  }
+  h1 {
+    font-size: 15vw;
+  }
+  .panel h2 {
+    font-size: 16vw;
+  }
+  .shot-2 .kicker {
+    justify-content: flex-start;
+  }
+  .copy {
+    font-size: 15px;
+  }
+  nav {
+    bottom: 18px;
+  }
+  nav button,
+  nav button[aria-current] {
+    display: block;
+    font-size: 11px;
+  }
+  nav em {
+    display: block;
+  }
+  .spec-layout {
+    grid-template-columns: 1fr;
+  }
+  .spec-layout img {
+    aspect-ratio: 2;
+  }
+  .spec-layout {
+    margin-top: 24px;
+  }
+}
+.scroll-cue {
+  position: absolute;
+  bottom: 90px;
+  right: var(--pad);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font: 10px var(--mono);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.scroll-cue span {
+  display: grid;
+  place-items: center;
+  border: 1px solid #ffffff73;
+  border-radius: 50%;
+  width: 28px;
+  height: 28px;
+}
+@media (max-width: 700px) {
+  .scroll-cue {
+    bottom: 86px;
+  }
+}
