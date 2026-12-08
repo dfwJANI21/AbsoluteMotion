@@ -4,6 +4,7 @@ import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
 import Viewer, { modelUrl } from "./Viewer";
+import LocalViewer from "./LocalViewer";
 import ScrollFilm from "./ScrollFilm";
 import SplitText from "./SplitText";
 import "@fontsource/barlow-condensed/latin-700.css";
@@ -58,6 +59,8 @@ function App() {
   const state = useRef({ ...chapters[0], step: 0 });
   const [active, setActive] = useState(0),
     [viewer, setViewer] = useState("loading");
+  const [file,setFile] = useState(null), [message,setMessage] = useState("");
+  const localFailure = useCallback(reason=>{setMessage(reason);setViewer("still")},[]);
   const ready = useCallback(() => setViewer("ready"), []),
     failure = useCallback(() => setViewer("still"), []);
   const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -136,10 +139,13 @@ function App() {
               >
                 <i aria-hidden="true">///</i> ABSOLUTE MOTION
               </button>
-              <a href="#specs">
+              <div className="header-actions"><label className="import-model">Open car model<input type="file" accept=".zip,.glb,.gltf,.obj,.stl,.fbx" onChange={e=>{
+                const next=e.target.files[0];if(next){setViewer("loading");setMessage("");setFile(next)}e.target.value="";
+              }}/></label><a href="#specs">
                 Specifications <span>↗</span>
-              </a>
+              </a></div>
             </header>
+            {message && <p className="load-error" role="alert">{message}</p>}
             <div className="panel intro">
               <p className="kicker">
                 <b /> KOENIGSEGG
@@ -177,12 +183,13 @@ function App() {
               {chapters.map((c) => (
                 <img key={c.image} alt="" src={media(c.image)} />
               ))}
-              <Viewer
+              {file ? <LocalViewer file={file} controller={controller} state={state}
+                onReady={ready} onError={localFailure}/> :               <Viewer
                 controller={controller}
                 state={state}
                 onReady={ready}
                 onError={failure}
-              />
+              />}
             </div>
             <div className="lower">
               <div className="caption">
@@ -247,7 +254,7 @@ function App() {
       </main>
       <footer>
         <span>
-          3D model <a href={modelUrl}>Koenigsegg Jesko Absolut</a> by{" "}
+          Original Sketchfab model <a href={modelUrl}>Koenigsegg Jesko Absolut</a> by{" "}
           <a href="https://sketchfab.com/Car2022">Mona x Supercars</a> on
           Sketchfab ·{" "}
           <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> ·
