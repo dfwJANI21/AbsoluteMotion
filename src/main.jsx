@@ -28,13 +28,17 @@ const chapters = [
     copy: "An extended rear body gives the air a cleaner exit.",
   },
   {
-    name: "Speed",
+    name: "Performance",
     poster: "speed",
-    title: "1,600",
-    unit: "hp",
-    copy: "Peak output on E85, delivered by the 5.0-litre twin-turbo V8.",
   },
 ];
+const performanceFigures = [
+  { label: "Power on E85", value: 1600, unit: "hp" },
+  { label: "Projected top speed", value: 500, unit: "km/h", prefix: "≈" },
+  { label: "Peak torque", value: 1500, unit: "Nm" },
+  { label: "Max. downforce", value: 150, unit: "kg" },
+];
+const formatNumber = new Intl.NumberFormat("en-US");
 // Stage time is in scroll units. Longer holds give the side and tail shots
 // reading time independently of the original edit.
 const filmTime = gsap.utils.interpolate([
@@ -82,6 +86,8 @@ function App() {
           },
         );
       }
+      const counters = root.current.querySelectorAll("[data-counter]");
+      let lastProgress;
       const cursor = { u: 0 };
       function paint() {
         const time = cursor.u;
@@ -97,6 +103,15 @@ function App() {
 
         const id = Math.min(3, Math.floor(time + 0.12));
         setActive(id);
+        // Leave a beat at zero and hold the completed figures over the rear shot.
+        const progress = reduced ? 1 : gsap.utils.clamp(0, 1, (time - 3.04) / 0.40);
+        if (progress !== lastProgress) {
+          const eased = progress * progress * (3 - 2 * progress);
+          counters.forEach((node, index) => {
+            node.textContent = formatNumber.format(Math.round(performanceFigures[index].value * eased));
+          });
+          lastProgress = progress;
+        }
         panels.forEach((panel, i) => {
           const phase = time - i;
           const enter =
@@ -230,6 +245,21 @@ function App() {
                       </span>
                     ))}
                   </h1>
+                ) : i === 3 ? (
+                  <dl className="performance-readout">
+                    {performanceFigures.map(({ label, value, unit, prefix }) => (
+                      <div key={label}>
+                        <dt>{label}</dt>
+                        <dd>
+                          <span aria-hidden="true">
+                            {prefix}<b data-counter="">{formatNumber.format(value)}</b>
+                            <small>{unit}</small>
+                          </span>
+                          <span className="sr-only">{prefix}{formatNumber.format(value)} {unit}</span>
+                        </dd>
+                      </div>
+                    ))}
+                  </dl>
                 ) : (
                   <>
                     <h2 className="mask">
