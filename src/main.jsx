@@ -7,6 +7,7 @@ import Lenis from "lenis";
 import "lenis/dist/lenis.css";
 import "@fontsource/instrument-serif/latin-400.css";
 import "@fontsource/barlow-condensed/latin-500.css";
+import EngineeringStory from "./EngineeringStory";
 import ScrollFilm from "./ScrollFilm";
 import "@fontsource/michroma/latin-400.css";
 import "@fontsource/space-grotesk/latin-500.css";
@@ -236,6 +237,7 @@ function App() {
                   <i aria-hidden="true">↗</i>
                 </button>
               ))}
+              <a href="#aerodynamic-study" onClick={() => setMenu(false)}>Airflow study ↘</a>
               <a href="#specs" onClick={() => setMenu(false)}>
                 Specifications ↘
               </a>
@@ -291,7 +293,7 @@ function App() {
               aria-label={
                 active < 3
                   ? "Next shot: " + chapters[active + 1].name
-                  : "View specifications"
+                  : "Read the airflow study"
               }
               onPointerMove={(e) => {
                 if (e.pointerType === "mouse" && !reduced) {
@@ -313,13 +315,14 @@ function App() {
               onClick={() =>
                 active < 3
                   ? jump(active + 1)
-                  : goTo(document.getElementById("specs").offsetTop)
+                  : goTo(document.getElementById("aerodynamic-study").offsetTop)
               }
             >
               <span aria-hidden="true">↓</span>
             </button>
           </div>
         </section>
+        <EngineeringStory />
         <section id="specs">
           <p className="kicker">
             <b />
