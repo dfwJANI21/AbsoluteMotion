@@ -241,6 +241,7 @@ function App() {
               <a href="#aerodynamic-study" onClick={() => setMenu(false)}>Airflow study ↘</a>
               <a href="#bodywork" onClick={() => setMenu(false)}>Bodywork studies ↘</a>
               <a href="#powertrain" onClick={() => setMenu(false)}>Powertrain ↘</a>
+              <a href="#photographs" onClick={() => setMenu(false)}>Contact sheet ↘</a>
               <a href="#legacy" onClick={() => setMenu(false)}>The name Jesko ↘</a>
               <a href="#specs" onClick={() => setMenu(false)}>
                 Specifications ↘
@@ -337,8 +338,8 @@ function App() {
           <div className="spec-layout">
             <figure>
               <img
-                src={media("profile")}
-                alt="Side profile of the black Jesko under studio lights"
+                src={media("runway")}
+                alt="Jesko Absolut photographed in profile on a runway"
                 loading="lazy"
               />
             </figure>

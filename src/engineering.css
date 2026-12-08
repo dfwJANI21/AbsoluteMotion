@@ -1,5 +1,5 @@
 .engineering-story {
-  background: #e9eae9;
+  background: #fff;
   color: #131719;
   display: grid;
   grid-template-columns: 22% 1fr;
@@ -18,7 +18,7 @@
   height: 7px;
   margin-right: 12px;
   border-radius: 50%;
-  background: #df482f;
+  background: #151515;
 }
 .air-story {
   max-width: 26em;
@@ -33,8 +33,8 @@
   vertical-align: -.03em;
   perspective: 420px;
 }
-.detail-profile { width: 1.6em; }
-.detail-tail { width: 1.28em; }
+.detail-wheel-arch { width: 1.6em; }
+.detail-twin-fins { width: 1.28em; }
 .detail-surface {
   position: relative;
   display: block;
@@ -58,7 +58,7 @@
   font-size: .65em;
   line-height: 1;
   letter-spacing: -.07em;
-  background: #23282c;
+  background: #000;
   color: #fafaf8;
 }
 @media (prefers-reduced-motion: no-preference) {

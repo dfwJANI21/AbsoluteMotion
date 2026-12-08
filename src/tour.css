@@ -12,13 +12,13 @@
 .study-crop {width:min(80%,320px);aspect-ratio:1.75;perspective:600px;margin:0 0 12px;}
 .study-crop img {display:block;width:100%;height:100%;object-fit:cover;object-position:var(--crop);clip-path:inset(0);transform:rotateY(var(--tilt,0deg));transition:transform .3s;}
 .study-crop img {object-fit:none;object-position:var(--crop);}
-.powertrain {background:#e2a583;color:#251b16;}
+.powertrain {background:#fff;color:#111;}
 .power-layout {display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:8vw;align-items:center;margin:6vw auto 0;}
 .instrument {position:relative;max-width:720px;width:100%;}
 .instrument svg {display:block;width:100%;height:auto;}
 .dial-number {position:absolute;inset:36% 0 auto;text-align:center;font:400 clamp(52px,8.8vw,158px)/.93 "Instrument Serif",Georgia,serif;letter-spacing:-.045em;}
 .dial-number small {display:block;letter-spacing:.06em;font:500 clamp(14px,1.4vw,24px)/1.5 "Barlow Condensed",sans-serif;text-transform:uppercase;}
-.dial-axis {display:flex;justify-content:space-between;align-items:center;border-top:1px solid #422a2466;padding-top:10px;}
+.dial-axis {display:flex;justify-content:space-between;align-items:center;border-top:1px solid #1116;padding-top:10px;}
 .dial-marker {transform-origin:220px 212px;transition:transform .72s cubic-bezier(.22,.7,.22,1);}
 .mode-switch {display:flex;flex-wrap:wrap;gap:6px 16px;margin-bottom:25px;}
 .mode-switch button {border-bottom:1px solid transparent;min-height:44px;}
@@ -26,7 +26,7 @@
 .power-copy {min-height:12em;}
 .power-copy p {margin-top:18px;}
 #specs .spec-data > a {display:inline-block;margin-top:24px;}
-.nameplate {background:#172023;color:#f4efe4;display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:3vw 5vw;align-items:center;}
+.nameplate {color:#fff;background:#000;display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:3vw 5vw;align-items:center;}
 .legacy-type h2 {margin:25px 0;}
 .legacy-photo {position:relative;overflow:hidden;aspect-ratio:1.12;}
 .legacy-photo img {width:100%;height:100%;object-fit:cover;}
@@ -56,3 +56,27 @@
 .legacy-mask {position:absolute;inset:0;display:grid;place-items:center;background:#ece9de;}
 .legacy-mask span {font:300 clamp(70px,14vw,260px)/1 Manrope,sans-serif;letter-spacing:-.09em;background-position:center;background-size:cover;background-clip:text;color:transparent;}
 @media (prefers-reduced-motion:reduce) {.legacy-mask {display:none;}}
+.bodywork,.nameplate {background:#000;color:#fff;}
+.powertrain,.contact-sheet,#specs {background:#fff;color:#090909;}
+.powertrain {border-bottom:1px solid #bbb;}
+.legacy-mask {background:#fff;}
+.study-plates {background:#000;}
+.study-crop img {object-fit:cover;}
+.study-crop picture {display:block;height:100%;}
+.contact-sheet {padding:clamp(60px,7vw,125px) 0 3vw;}
+.contact-head {margin:0 var(--edge);display:flex;align-items:baseline;justify-content:space-between;gap:18px;}
+.contact-head p,.photo-credit {font:400 12px/1.45 "Space Mono",monospace;}
+.photo-stage {height:clamp(400px,72svh,850px);margin-top:25px;}
+.photo-credit {display:inline-block;margin:18px var(--edge);text-decoration:underline;text-underline-offset:4px;}
+.print-strip {display:flex;gap:16px;align-items:center;height:100%;padding:0 var(--edge);overflow-x:auto;scroll-snap-type:x mandatory;}
+.print-strip figure {flex:0 0 min(78vw,680px);scroll-snap-align:center;}
+.print-strip img {display:block;width:100%;height:clamp(200px,42svh,520px);object-fit:cover;}
+.print-strip figcaption {margin-top:10px;}
+@media(max-width:760px){.contact-head {display:block;}.contact-head p {margin-top:16px;}.photo-stage {height:390px;}}
+.mechanical-heading {display:grid;grid-template-columns:1fr minmax(200px,36%);align-items:end;gap:2vw;border-bottom:1px solid #aaa;padding-bottom:24px;}
+.mechanical-plate {overflow:hidden;position:relative;}
+.mechanical-plate img {display:block;width:100%;aspect-ratio:2;object-fit:cover;}
+.mechanical-plate figcaption {position:relative;background:#fff;font:10px "Space Mono",monospace;letter-spacing:.07em;text-transform:uppercase;padding-top:8px;}
+@media(max-width:760px){.mechanical-heading {grid-template-columns:1fr;gap:24px;}.mechanical-plate {width:76%;justify-self:end;}}
+
+.contact-sheet:has(.print-strip) .contact-head p {display:none;}

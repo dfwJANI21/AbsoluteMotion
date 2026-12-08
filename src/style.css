@@ -1,7 +1,7 @@
 html,
 body {
   margin: 0;
-  background: #101213;
+  background: #000;
   color: #faf9f3;
 }
 * {
@@ -34,7 +34,7 @@ a {
   text-decoration: none;
 }
 :focus-visible {
-  outline: 2px solid #ff9c74;
+  outline: 2px solid currentColor;
   outline-offset: 4px;
 }
 .journey {
@@ -149,7 +149,7 @@ nav i {
 }
 nav button:hover,
 nav button:focus-visible {
-  background: #d8d8ce;
+  background: #eee;
 }
 nav button:hover i,
 nav button:focus-visible i,
@@ -330,7 +330,7 @@ dd {
     height: 58px;
   }
   .stage {
-    background: #101316;
+    background: #000;
   }
   .scroll-film,
   .film-poster {
@@ -444,3 +444,7 @@ dd {
   .performance-readout dd { font-size: clamp(40px, 10vw, 68px); }
   .performance-readout > div:first-child dd { font-size: clamp(62px, 18vw, 94px); }
 }
+html,body,.stage {background:#000;}
+:root {--paper:#fff;--ink:#111;}
+.stage nav,.index-toggle:hover {color:inherit;}
+.stage nav {color:#111;}

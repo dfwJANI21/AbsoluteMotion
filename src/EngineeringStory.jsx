@@ -7,11 +7,11 @@ import "./engineering.css";
 
 const passages = [
   "Follow the air across the Jesko Absolut.",
-  { shot: "start", logo: true },
+  { shot: "overhead", logo: true },
   "It slips over the roof,",
-  { shot: "profile" },
+  { shot: "wheel-arch" },
   "past the rear wheels and along the extended tail.",
-  { shot: "tail" },
+  { shot: "twin-fins" },
   "Two fins keep the car steady as the air leaves the body. Its drag coefficient is just 0.278.",
 ];
 
