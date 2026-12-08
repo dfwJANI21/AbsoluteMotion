@@ -28,6 +28,7 @@ export default function ScrollFilm({ clock, seek, onFailure }) {
       ref={ref}
       onError={onFailure}
       src={import.meta.env.BASE_URL + "media/jesko-film.mp4"}
+      poster={import.meta.env.BASE_URL + "media/start.webp"}
       preload="auto"
       muted
       playsInline
