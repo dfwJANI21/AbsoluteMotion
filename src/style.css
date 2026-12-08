@@ -399,27 +399,33 @@ dd {
   }
 }
 
-.performance-readout {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: clamp(12px, 2.4vw, 46px);
-  max-width: 1250px;
-}
+.panel.shot-3 { inset: 0; }
+.shot-3 > .kicker { position: absolute; left: var(--edge); top: 13%; }
 .performance-readout > div {
-  border-top: 1px solid #ffffff80;
-  padding-top: 8px;
+  position: absolute;
+  display: flex;
+  flex-direction: column-reverse;
+  align-items: baseline;
+  text-shadow: 0 1px 8px #101213ab;
+}
+.performance-readout > div:nth-child(1) { left: 5%; bottom: 9%; }
+.performance-readout > div:nth-child(2) { right: 7%; top: 16%; }
+.performance-readout > div:nth-child(3) { left: 10%; top: 24%; }
+.performance-readout > div:nth-child(4) { right: 8%; bottom: 12%; }
+.performance-readout dt {
+  font: 500 15px/1.25 "Barlow Condensed", sans-serif;
+  letter-spacing: 0.1em;
 }
 .performance-readout dd {
-  text-align: left;
-  font: 400 clamp(24px, 3.4vw, 60px)/1.2 "Space Mono", monospace;
-  letter-spacing: -0.08em;
+  font: 400 clamp(52px, 5.6vw, 102px)/1 "Instrument Serif", Georgia, serif;
+  letter-spacing: -0.035em;
   white-space: nowrap;
-  text-shadow: 0 1px 5px #000;
 }
+.performance-readout > div:first-child dd { font-size: clamp(80px, 10vw, 180px); }
 .performance-readout b { font-weight: inherit; }
 .performance-readout small {
-  margin-left: 0.35em;
-  font: 500 0.4em "Space Grotesk", sans-serif;
+  margin-left: 0.24em;
+  font: 500 clamp(18px, 1.4vw, 28px)/1 "Barlow Condensed", sans-serif;
   letter-spacing: 0;
 }
 .sr-only {
@@ -430,8 +436,11 @@ dd {
   overflow: hidden;
 }
 @media (max-width: 700px) {
-  .performance-readout {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 10px 18px;
-  }
+  .performance-readout > div:nth-child(1) { left: var(--edge); bottom: 6%; }
+  .performance-readout > div:nth-child(2) { right: var(--edge); top: 14%; }
+  .performance-readout > div:nth-child(3) { left: var(--edge); top: 19%; }
+  .performance-readout > div:nth-child(4) { right: var(--edge); bottom: 7%; }
+  .performance-readout dt { font-size: 12px; }
+  .performance-readout dd { font-size: clamp(40px, 10vw, 68px); }
+  .performance-readout > div:first-child dd { font-size: clamp(62px, 18vw, 94px); }
 }

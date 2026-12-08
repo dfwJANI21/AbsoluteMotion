@@ -3,6 +3,10 @@ import { createRoot } from "react-dom/client";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
+import Lenis from "lenis";
+import "lenis/dist/lenis.css";
+import "@fontsource/instrument-serif/latin-400.css";
+import "@fontsource/barlow-condensed/latin-500.css";
 import ScrollFilm from "./ScrollFilm";
 import "@fontsource/michroma/latin-400.css";
 import "@fontsource/space-grotesk/latin-500.css";
@@ -49,7 +53,8 @@ function App() {
   const root = useRef(null),
     clock = useRef(0),
     seek = useRef(null),
-    trigger = useRef(null);
+    trigger = useRef(null),
+    smoothScroll = useRef(null);
   const [active, setActive] = useState(0),
     [failed, setFailed] = useState(false);
   const [menu, setMenu] = useState(false),
@@ -70,7 +75,13 @@ function App() {
   useGSAP(
     () => {
       const panels = Array.from(root.current.querySelectorAll(".panel"));
+      let tick;
       if (!reduced) {
+        const lenis = new Lenis({ lerp: 0.115, anchors: true });
+        smoothScroll.current = lenis;
+        lenis.on("scroll", ScrollTrigger.update);
+        tick = (seconds) => lenis.raf(seconds * 1000);
+        gsap.ticker.add(tick, false, true);
         gsap.fromTo(
           document.querySelector("#specs figure img"),
           { scale: 1.12 },
@@ -136,13 +147,16 @@ function App() {
           trigger: root.current,
           start: "top top",
           end: "bottom bottom",
-          scrub: reduced ? true : 0.2,
+          scrub: true,
           onRefresh: paint,
         },
       });
       trigger.current = tween.scrollTrigger;
       paint();
       return () => {
+        if (tick) gsap.ticker.remove(tick);
+        smoothScroll.current?.destroy();
+        smoothScroll.current = null;
         trigger.current = null;
       };
     },
@@ -150,11 +164,11 @@ function App() {
   );
   function jump(i) {
     const t = trigger.current;
-    if (t)
-      window.scrollTo({
-        top: t.start + ((t.end - t.start) * (i ? i + 0.25 : 0)) / 3.58,
-        behavior: reduced ? "instant" : "smooth",
-      });
+    if (t) goTo(t.start + ((t.end - t.start) * (i ? i + 0.25 : 0)) / 3.58);
+  }
+  function goTo(top) {
+    if (smoothScroll.current) smoothScroll.current.scrollTo(top);
+    else window.scrollTo({ top, behavior: "instant" });
   }
   return (
     <>
@@ -199,7 +213,7 @@ function App() {
                 onClick={() => setMenu(false)}
               />
             )}
-            <nav id="shot-index" aria-label="Film chapters" hidden={!menu}>
+            <nav data-lenis-prevent="" id="shot-index" aria-label="Film chapters" hidden={!menu}>
               <img
                 className="index-preview"
                 src={media(chapters[preview].poster)}
@@ -299,11 +313,7 @@ function App() {
               onClick={() =>
                 active < 3
                   ? jump(active + 1)
-                  : document
-                      .getElementById("specs")
-                      .scrollIntoView({
-                        behavior: reduced ? "instant" : "smooth",
-                      })
+                  : goTo(document.getElementById("specs").offsetTop)
               }
             >
               <span aria-hidden="true">↓</span>
