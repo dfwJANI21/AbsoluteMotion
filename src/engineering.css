@@ -1,6 +1,6 @@
 .engineering-story {
-  background: #fff;
-  color: #131719;
+  background: #000;
+  color: #fff;
   display: grid;
   grid-template-columns: 22% 1fr;
   align-items: baseline;
@@ -18,7 +18,7 @@
   height: 7px;
   margin-right: 12px;
   border-radius: 50%;
-  background: #151515;
+  background: #fff;
 }
 .air-story {
   max-width: 26em;

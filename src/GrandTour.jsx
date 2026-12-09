@@ -1,7 +1,7 @@
-import React, { useRef, useState } from "react";
+import React, { useRef } from "react";
 import { gsap } from "gsap";
 import { useGSAP } from "@gsap/react";
-import FlexCarousel from "./FlexCarousel";
+import { EngineStudy, ModelGallery, Awards } from "./NewChapters";
 import "./tour.css";
 
 const image = (name) => import.meta.env.BASE_URL + "media/" + name + ".webp";
@@ -52,50 +52,6 @@ function Bodywork() {
   </section>;
 }
 
-const photographs = [
-  ["rear-low","Rear three-quarter","Low view of the silver Absolut in a hangar"],
-  ["wheel-disc","Rear wheel","Carbon wheel disc on the graphite Absolut"],
-  ["tail-mark","Absolut","Lettering below the rear light"],
-  ["hangar-profile","Side profile","The silver Absolut seen across the hangar"],
-].map(([file,title,alt])=>({src:image(file),title,alt}));
-
-function ContactSheet() {
-  return <section id="photographs" className="contact-sheet" aria-labelledby="gallery-title">
-    <div className="contact-head"><h2 id="gallery-title" className="tour-title">Contact <em>sheet.</em></h2>
-    <p>Drag to browse · Select to enlarge</p></div>
-    <div className="photo-stage"><FlexCarousel items={photographs} preset="ribbon" intro="deal" cardHeight={0.63} gap={24}
-      dispersion={0} captureWheel={false} focusOnClick captions /></div>
-    <a className="photo-credit" href="https://www.koenigsegg.com/model/jesko-absolut">Photography via Koenigsegg ↗</a>
-  </section>;
-}
-
-const modes = [
-  { name:"Engine", value:"5.0", unit:"litres", pos:0.5, title:"Twin-turbo V8", copy:"Two turbochargers feed a five-litre V8. On E85, peak output reaches 1,600 hp.", scale:"Displacement", max:"10 L" },
-  { name:"Torque", value:"1,500", unit:"Nm", pos:0.75, title:"Peak torque", copy:"The V8 delivers its maximum torque at 5,100 rpm.", scale:"Torque", max:"2,000 Nm" },
-  { name:"Transmission", value:"9", unit:"speeds", pos:1, title:"Light Speed Transmission", copy:"Koenigsegg’s multi-clutch gearbox can move directly between forward gears, even when they are several ratios apart.", scale:"Forward gears", max:"9" },
-];
-
-function Powertrain() {
-  const [index, setIndex] = useState(0);
-  const mode = modes[index];
-  return <section className="powertrain" id="powertrain">
-    <div className="mechanical-heading"><h2 className="tour-title">Power<em>train.</em></h2>
-      <figure className="mechanical-plate"><img src={image("transmission")} loading="lazy" alt="Cutaway of the Light Speed Transmission"/>
-      <figcaption>Light Speed Transmission</figcaption></figure></div>
-    <div className="power-layout"><div className="instrument">
-      <svg viewBox="0 0 440 244" aria-hidden="true">
-        {Array.from({length:51},(_,i)=><line key={i} x1="32" y1="212" x2={i%5===0?"54":"42"} y2="212" transform={'rotate('+i*3.6+' 220 212)'} stroke="currentColor" strokeWidth={i%5===0?2:1}/>)}
-        <g className="dial-marker" style={{transform:'rotate('+mode.pos*180+'deg)'}}><path d="M22 212 L30 207 L30 217 Z" fill="currentColor"/></g>
-      </svg>
-      <div className="dial-number" key={mode.name}>{mode.value}<small>{mode.unit}</small></div>
-      <div className="dial-axis"><span>0</span><span>{mode.scale}</span><span>{mode.max}</span></div>
-    </div><div className="power-description">
-      <div className="mode-switch" aria-label="Powertrain figures" role="group">{modes.map((m,i)=><button key={m.name} aria-pressed={index===i} onClick={()=>setIndex(i)}>{m.name}</button>)}</div>
-      <div key={mode.name} aria-live="polite" className="power-copy"><h3>{mode.title}</h3><p>{mode.copy}</p></div>
-    </div></div>
-  </section>;
-}
-
 function Legacy() {
   return <section id="legacy" className="nameplate">
     <div className="legacy-type"><p className="tour-label">Ängelholm, Sweden</p><h2>The name<br/><em>Jesko.</em></h2>
@@ -107,16 +63,14 @@ function Legacy() {
   </section>;
 }
 
-export default function GrandTour({children}) {
+export default function GrandTour() {
   const root=useRef(null);
   useGSAP(()=>{
     const mm=gsap.matchMedia();
     mm.add("(prefers-reduced-motion: no-preference)",()=>{
-      root.current.querySelectorAll(".tour-title, .legacy-type h2, .spec-data dl > div").forEach(node=>{
+      root.current.querySelectorAll(".tour-title, .legacy-type h2, .study-note h3, .study-note p").forEach(node=>{
         gsap.from(node,{y:24,opacity:0.15,ease:"power2.out",scrollTrigger:{trigger:node,start:"top 96%",end:"top 73%",scrub:true}});
       });
-      gsap.fromTo(".mechanical-plate img",{scale:1.42,xPercent:-8},{scale:1,xPercent:0,ease:"none",
-        scrollTrigger:{trigger:".mechanical-heading",start:"top 88%",end:"center 40%",scrub:true}});
       gsap.fromTo(".legacy-mask", {clipPath:"inset(0% 0 0)"}, {
         clipPath:"inset(100% 0 0)", ease:"power1.inOut",
         scrollTrigger:{trigger:".legacy-photo",start:"top 82%",end:"center 58%",scrub:true}
@@ -125,5 +79,5 @@ export default function GrandTour({children}) {
     });
     return ()=>mm.revert();
   },{scope:root});
-  return <div ref={root}><Bodywork/><Powertrain/><ContactSheet/>{children}<Legacy/></div>;
+  return <div ref={root}><Bodywork/><EngineStudy/><ModelGallery/><Awards/><Legacy/></div>;
 }

@@ -74,6 +74,17 @@ function App() {
     return () => document.removeEventListener("keydown", close);
   }, [menu]);
   const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const [opening,setOpening]=useState(()=>!reduced && !location.hash && window.scrollY<2);
+  useEffect(()=>{
+    if (!opening) return;
+    let live=true;
+    const poster=new Image();
+    poster.src=media("start");
+    const timer=setTimeout(()=>setOpening(false),2200);
+    Promise.all([poster.decode().catch(()=>{}),document.fonts.ready,new Promise(done=>setTimeout(done,850))])
+      .then(()=>{if(live)setOpening(false);});
+    return ()=>{live=false;clearTimeout(timer);};
+  },[opening]);
   useGSAP(
     () => {
       const panels = Array.from(root.current.querySelectorAll(".panel"));
@@ -84,20 +95,6 @@ function App() {
         lenis.on("scroll", ScrollTrigger.update);
         tick = (seconds) => lenis.raf(seconds * 1000);
         gsap.ticker.add(tick, false, true);
-        gsap.fromTo(
-          document.querySelector("#specs figure img"),
-          { scale: 1.12 },
-          {
-            scale: 1,
-            ease: "none",
-            scrollTrigger: {
-              trigger: document.getElementById("specs"),
-              start: "top bottom",
-              end: "center center",
-              scrub: true,
-            },
-          },
-        );
       }
       const counters = root.current.querySelectorAll("[data-counter]");
       let lastProgress;
@@ -174,7 +171,8 @@ function App() {
   }
   return (
     <>
-      <main>
+      <main className={opening?"is-loading":"is-ready"}>
+        {opening && <div className="opening-slate" role="status" aria-label="Loading Jesko film"><span className="slate-mark">J<span>/</span>A</span><i/></div>}
         <section id="film" className="journey" ref={root} aria-label="Jesko Absolut film">
           <div className="stage">
             <img
@@ -241,10 +239,10 @@ function App() {
               <a href="#aerodynamic-study" onClick={() => setMenu(false)}>Airflow study ↘</a>
               <a href="#bodywork" onClick={() => setMenu(false)}>Bodywork studies ↘</a>
               <a href="#powertrain" onClick={() => setMenu(false)}>Powertrain ↘</a>
-              <a href="#photographs" onClick={() => setMenu(false)}>Contact sheet ↘</a>
+              <a href="#photographs" onClick={() => setMenu(false)}>Model gallery ↘</a>
               <a href="#legacy" onClick={() => setMenu(false)}>The name Jesko ↘</a>
-              <a href="#specs" onClick={() => setMenu(false)}>
-                Specifications ↘
+              <a href="#awards" onClick={() => setMenu(false)}>
+                Awards ↘
               </a>
             </nav>
             {chapters.map((c, i) => (
@@ -328,42 +326,7 @@ function App() {
           </div>
         </section>
         <EngineeringStory />
-        <GrandTour>
-        <section id="specs">
-          <p className="kicker">
-            <b />
-            ENGINEERING
-          </p>
-          <h2>Specifications</h2>
-          <div className="spec-layout">
-            <figure>
-              <img
-                src={media("runway")}
-                alt="Jesko Absolut photographed in profile on a runway"
-                loading="lazy"
-              />
-            </figure>
-            <div className="spec-data">
-              <dl>
-                {[
-                  ["Engine", "5.0 L twin-turbo V8"],
-                  ["Power on E85", "1,600 hp"],
-                  ["Transmission", "9-speed LST"],
-                  ["Drag coefficient", "0.278 Cd"],
-                ].map(([key, v]) => (
-                  <div key={key}>
-                    <dt>{key}</dt>
-                    <dd>{v}</dd>
-                  </div>
-                ))}
-              </dl>
-              <a href="https://www.koenigsegg.com/model/jesko-absolut">
-                Manufacturer specifications ↗
-              </a>
-            </div>
-          </div>
-        </section>
-        </GrandTour>
+        <GrandTour />
       </main>
     </>
   );
