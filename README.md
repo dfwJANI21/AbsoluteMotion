@@ -26,7 +26,7 @@ npm run build
 npm run preview
 ```
 
-Rebuild after editing the source if you use Live Server to check your changes.
+If Live Server opens the checkout itself as the server root, use `http://localhost:5500/`. Run `npm run build` after editing the source to refresh the compiled copy that Live Server serves.
 
 ## How it works
 
