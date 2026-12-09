@@ -41,15 +41,15 @@
 .model-card a {padding:10px 14px;border:1px solid currentColor;font:13px "Space Mono",monospace;}
 .model-card a:hover,.model-card a:focus-visible {background:#111;color:white;}
 .awards {position:relative;isolation:isolate;overflow:hidden;background:#fff;color:#111;padding:10vw var(--edge);}
-.awards h2 {position:absolute;z-index:-1;top:45%;left:50%;transform:translate(-50%,-50%) rotate(-8deg);margin:0;color:#e51911;font:400 31vw/.85 "Mr Dafoe",cursive;letter-spacing:-.055em;}
+.awards h2 {position:absolute;z-index:-1;top:45%;left:50%;transform:translate(-50%,-50%) rotate(-8deg);margin:0;color:#e51911;font:400 43vw/.85 "Mr Dafoe",cursive;letter-spacing:-.055em;}
 .award-wall {display:grid;grid-template-columns:1fr .83fr .95fr;align-items:start;gap:7vw;}
 .award-card {animation:award-drift 6s ease-in-out infinite alternate;}
 .award-card:nth-child(2){margin-top:20vw;animation-delay:-2s;}
 .award-card:nth-child(3){margin-top:7vw;animation-delay:-4s;}
 .award-card a {display:block;transition:transform .35s;}
 .award-card a:hover,.award-card a:focus-visible {transform:scale(1.055);}
-.award-card img {width:100%;height:clamp(155px,22vw,370px);object-fit:cover;display:block;filter:grayscale(1);}
-.award-card figcaption {background:#fff;padding:9px 0;display:grid;gap:2px;}
+.award-card img {width:100%;height:clamp(155px,22vw,370px);object-fit:cover;display:block;}
+.award-card figcaption {padding:9px 0;display:grid;gap:2px;}
 .award-card small,.award-card figcaption span {font:12px "Space Mono",monospace;}
 .award-card strong {font:500 clamp(21px,2vw,38px)/1.1 "Barlow Condensed",sans-serif;}
 @keyframes award-drift {from{transform:translateY(-5px)}to{transform:translateY(6px)}}
@@ -58,7 +58,7 @@
  .engine-captions{width:auto;right:var(--edge);bottom:5%;}.engine-caption h3{margin:4px 0;}
  .model-card{width:80vw;}.model-card img{height:50svh;}
  .award-wall{grid-template-columns:1fr 1fr;gap:8vw 5vw;}.award-card:nth-child(2){margin-top:25vw;}.award-card:nth-child(3){grid-column:1/3;width:58%;justify-self:center;margin:0;}
- .awards h2{font-size:42vw;top:44%;}
+ .awards h2{font-size:52vw;top:44%;}
 }
 @media(prefers-reduced-motion:reduce),(max-height:479px){
  .model-gallery,.model-sticky{height:auto;}.model-sticky{position:static;padding:60px 0;}
@@ -71,3 +71,7 @@
 .engine-pin b {position:absolute;left:calc(100% + 20px);top:50%;transform:translateY(-50%);background:#050505;color:white;padding:4px 8px;white-space:nowrap;font:500 11px/1.2 "Barlow Condensed",sans-serif;text-transform:uppercase;letter-spacing:.06em;}
 .engine-pin[data-shot="2"] b {left:auto;right:calc(100% + 20px);}
 .engine-pin[data-shot="2"]::after {left:auto;right:100%;}
+
+@media (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference) {
+  .award-card {translate:var(--follow-x,0px) var(--follow-y,0px);transition:translate .35s ease-out;}
+}

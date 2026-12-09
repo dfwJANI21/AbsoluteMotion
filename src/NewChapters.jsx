@@ -83,7 +83,18 @@ export function ModelGallery(){
 
 const awards=[["2010","Agera","Hypercar of the Year","agera"],["2022","Jesko","Hypercar of the Year","jesko"],["2023","CC850","Innovation of the Year","cc850"]];
 export function Awards(){
-  return <section id="awards" className="awards"><h2>Awards</h2><div className="award-wall">
+  function followCursor(event) {
+    if (event.pointerType !== "mouse") return;
+    const wall = event.currentTarget;
+    const bounds = wall.getBoundingClientRect();
+    wall.style.setProperty("--follow-x", ((event.clientX - bounds.left) / bounds.width - .5) * 18 + "px");
+    wall.style.setProperty("--follow-y", ((event.clientY - bounds.top) / bounds.height - .5) * 12 + "px");
+  }
+  function resetCursor(event) {
+    event.currentTarget.style.removeProperty("--follow-x");
+    event.currentTarget.style.removeProperty("--follow-y");
+  }
+  return <section id="awards" className="awards" aria-label="Awards" onPointerMove={followCursor} onPointerLeave={resetCursor}><h2>Legacy</h2><div className="award-wall">
     {awards.map(([year,model,title,slug])=><figure key={year} className="award-card"><a href="https://www.koenigsegg.com/history" aria-label={model+", "+title+", "+year}><img loading="lazy" src={photo("award-"+slug)} alt={model}/><figcaption><small>Top Gear · {year}</small><strong>{title}</strong><span>{model}</span></figcaption></a></figure>)}
     </div></section>;
 }
