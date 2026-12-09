@@ -6,9 +6,9 @@ import "./chapters.css";
 
 const photo = (name) => import.meta.env.BASE_URL + "media/" + name + ".webp";
 const details = [
-  { name: "Alternator", x: 28, y: 16, zoom: 1, copy: "A belt turns the alternator to supply the car’s electrical systems while the engine runs." },
-  { name: "Drive belt", x: 19, y: 40, zoom: 1.75, copy: "The ribbed belt carries rotation between the crankshaft and the front-mounted accessories." },
-  { name: "Front cover", x: 62, y: 38, zoom: 1.48, copy: "The machined cover closes the front of the engine. The Koenigsegg shield is cast into its face." },
+  { name: "Twin turbochargers", x: 43, y: 47, zoom: 1, copy: "The two compressor housings sit either side of the central shield. Each compressor raises the pressure of the incoming air." },
+  { name: "Carbon ducting", x: 68, y: 58, zoom: 1.65, copy: "Follow the woven tube around the right-hand compressor. Its curved section connects to the adjoining pipe through a metal clamp." },
+  { name: "Belt drive", x: 51, y: 82, zoom: 1.5, copy: "At the base of the assembly, the belt runs around the pulleys to transmit rotation." },
 ];
 export function EngineStudy() {
   const root = useRef(null);
@@ -26,13 +26,12 @@ export function EngineStudy() {
         const x = start.x+(next.x-start.x)*ease, y = start.y+(next.y-start.y)*ease;
         const scale = start.zoom+(next.zoom-start.zoom)*ease;
         const frame = board.parentElement;
-        const side = board.offsetWidth * scale;
-        const offset = (length, point, target) =>
+        const offset = (length, side, point, target) =>
           gsap.utils.clamp(length - side, 0, length * target - side * point / 100);
         gsap.set(board, {
           scale, transformOrigin: "0 0",
-          x: offset(frame.clientWidth, x, .55),
-          y: offset(frame.clientHeight, y, .46),
+          x: offset(frame.clientWidth, board.offsetWidth * scale, x, .55),
+          y: offset(frame.clientHeight, board.offsetHeight * scale, y, .46),
         });
         const active = t > .5 ? Math.min(i+1, details.length-1) : i;
         labels.forEach(node => { node.hidden = Number(node.dataset.shot) !== active; });
@@ -46,8 +45,8 @@ export function EngineStudy() {
     return ()=>mm.revert();
   },{scope:root});
   return <section id="powertrain" className="engine-study" ref={root}>
-    <div className="engine-sticky"><div className="engine-heading"><p className="tour-label">Agera engine study</p><h2>Powertrain</h2></div>
-      <div className="engine-canvas"><div className="engine-board"><img src={photo("agera-engine-color")} alt="Front accessory drive of a Koenigsegg engine"/>
+    <div className="engine-sticky"><div className="engine-heading"><p className="tour-label">Engine study</p><h2>Powertrain</h2></div>
+      <div className="engine-canvas"><div className="engine-board"><img src={import.meta.env.BASE_URL + "media/87.jpg"} width="1843" height="1344" alt="Koenigsegg powertrain with twin turbochargers and curved carbon ducts on a black background"/>
         {details.map(({name,x,y},i)=><span key={name} data-shot={i} className="engine-pin engine-note" style={{left:x+"%",top:y+"%"}} aria-hidden="true">{i+1}<b>{name}</b></span>)}
       </div></div>
       <div className="engine-captions">{details.map(({name,copy},i)=><article key={name} className="engine-caption" data-shot={i}><small>0{i+1} / 03</small><h3>{name}</h3><p>{copy}</p></article>)}</div>
