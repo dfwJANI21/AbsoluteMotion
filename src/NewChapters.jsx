@@ -6,7 +6,7 @@ import "./chapters.css";
 
 const photo = (name) => import.meta.env.BASE_URL + "media/" + name + ".webp";
 const details = [
-  { name: "Alternator", x: 28, y: 16, zoom: 1.23, copy: "A belt turns the alternator to supply the car’s electrical systems while the engine runs." },
+  { name: "Alternator", x: 28, y: 16, zoom: 1, copy: "A belt turns the alternator to supply the car’s electrical systems while the engine runs." },
   { name: "Drive belt", x: 19, y: 40, zoom: 1.75, copy: "The ribbed belt carries rotation between the crankshaft and the front-mounted accessories." },
   { name: "Front cover", x: 62, y: 38, zoom: 1.48, copy: "The machined cover closes the front of the engine. The Koenigsegg shield is cast into its face." },
 ];
@@ -25,7 +25,7 @@ export function EngineStudy() {
         const ease = t*t*(3-2*t);
         const x = start.x+(next.x-start.x)*ease, y = start.y+(next.y-start.y)*ease;
         const scale = start.zoom+(next.zoom-start.zoom)*ease;
-        gsap.set(board,{scale, x: -(x-50)*board.offsetWidth*.009, y: -(y-50)*board.offsetHeight*.009});
+        gsap.set(board,{scale, x: (50-x)*board.offsetWidth*(scale-1)/100, y: (50-y)*board.offsetHeight*(scale-1)/100});
         const active = t > .5 ? Math.min(i+1, details.length-1) : i;
         labels.forEach(node => { node.hidden = Number(node.dataset.shot) !== active; });
       };
@@ -39,7 +39,7 @@ export function EngineStudy() {
   },{scope:root});
   return <section id="powertrain" className="engine-study" ref={root}>
     <div className="engine-sticky"><div className="engine-heading"><p className="tour-label">Agera engine study</p><h2>Powertrain</h2></div>
-      <div className="engine-canvas"><div className="engine-board"><img src={photo("engine-study")} alt="Front accessory drive of a Koenigsegg engine"/>
+      <div className="engine-canvas"><div className="engine-board"><img src={photo("agera-engine-color")} alt="Front accessory drive of a Koenigsegg engine"/>
         {details.map(({name,x,y},i)=><span key={name} data-shot={i} className="engine-pin engine-note" style={{left:x+"%",top:y+"%"}} aria-hidden="true">{i+1}<b>{name}</b></span>)}
       </div></div>
       <div className="engine-captions">{details.map(({name,copy},i)=><article key={name} className="engine-caption" data-shot={i}><small>0{i+1} / 03</small><h3>{name}</h3><p>{copy}</p></article>)}</div>
