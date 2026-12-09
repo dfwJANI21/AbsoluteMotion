@@ -14,7 +14,7 @@ export function EngineStudy() {
   const root = useRef(null);
   useGSAP(() => {
     const mm = gsap.matchMedia();
-    mm.add("(prefers-reduced-motion:no-preference)", () => {
+    mm.add({ motion: "(prefers-reduced-motion:no-preference)", reduced: "(prefers-reduced-motion:reduce)" }, context => {
       const board = root.current.querySelector(".engine-board");
       const labels = root.current.querySelectorAll(".engine-note, .engine-caption");
       const progress = { shot: 0 };
@@ -22,10 +22,18 @@ export function EngineStudy() {
         const i = Math.min(2, Math.floor(progress.shot));
         const next = details[Math.min(2,i+1)], start = details[i];
         const t = gsap.utils.clamp(0,1,(progress.shot-i-.55)/.45);
-        const ease = t*t*(3-2*t);
+        const ease = context.conditions.reduced ? Number(t > .5) : t*t*(3-2*t);
         const x = start.x+(next.x-start.x)*ease, y = start.y+(next.y-start.y)*ease;
         const scale = start.zoom+(next.zoom-start.zoom)*ease;
-        gsap.set(board,{scale, x: (50-x)*board.offsetWidth*(scale-1)/100, y: (50-y)*board.offsetHeight*(scale-1)/100});
+        const frame = board.parentElement;
+        const side = board.offsetWidth * scale;
+        const offset = (length, point, target) =>
+          gsap.utils.clamp(length - side, 0, length * target - side * point / 100);
+        gsap.set(board, {
+          scale, transformOrigin: "0 0",
+          x: offset(frame.clientWidth, x, .55),
+          y: offset(frame.clientHeight, y, .46),
+        });
         const active = t > .5 ? Math.min(i+1, details.length-1) : i;
         labels.forEach(node => { node.hidden = Number(node.dataset.shot) !== active; });
       };
