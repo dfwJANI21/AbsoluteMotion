@@ -1,0 +1,82 @@
+import React, { useRef } from "react";
+import { gsap } from "gsap";
+import { useGSAP } from "@gsap/react";
+import "@fontsource/mr-dafoe/latin-400.css";
+import "./chapters.css";
+
+const photo = (name) => import.meta.env.BASE_URL + "media/" + name + ".webp";
+const details = [
+  { name: "Alternator", x: 28, y: 16, zoom: 1.23, copy: "A belt turns the alternator to supply the car’s electrical systems while the engine runs." },
+  { name: "Drive belt", x: 19, y: 40, zoom: 1.75, copy: "The ribbed belt carries rotation between the crankshaft and the front-mounted accessories." },
+  { name: "Front cover", x: 62, y: 38, zoom: 1.48, copy: "The machined cover closes the front of the engine. The Koenigsegg shield is cast into its face." },
+];
+export function EngineStudy() {
+  const root = useRef(null);
+  useGSAP(() => {
+    const mm = gsap.matchMedia();
+    mm.add("(prefers-reduced-motion:no-preference)", () => {
+      const board = root.current.querySelector(".engine-board");
+      const labels = root.current.querySelectorAll(".engine-note, .engine-caption");
+      const progress = { shot: 0 };
+      const render = () => {
+        const i = Math.min(2, Math.floor(progress.shot));
+        const next = details[Math.min(2,i+1)], start = details[i];
+        const t = gsap.utils.clamp(0,1,(progress.shot-i-.55)/.45);
+        const ease = t*t*(3-2*t);
+        const x = start.x+(next.x-start.x)*ease, y = start.y+(next.y-start.y)*ease;
+        const scale = start.zoom+(next.zoom-start.zoom)*ease;
+        gsap.set(board,{scale, x: -(x-50)*board.offsetWidth*.009, y: -(y-50)*board.offsetHeight*.009});
+        const active = t > .5 ? Math.min(i+1, details.length-1) : i;
+        labels.forEach(node => { node.hidden = Number(node.dataset.shot) !== active; });
+      };
+      const tween=gsap.to(progress,{shot:2.6,ease:"none",onUpdate:render,scrollTrigger:{
+        trigger:root.current,start:"top top",end:"bottom bottom",scrub:true,onRefresh:render
+      }});
+      render();
+      return ()=>{tween.kill();labels.forEach(n=>n.hidden=false);};
+    });
+    return ()=>mm.revert();
+  },{scope:root});
+  return <section id="powertrain" className="engine-study" ref={root}>
+    <div className="engine-sticky"><div className="engine-heading"><p className="tour-label">Agera engine study</p><h2>Powertrain</h2></div>
+      <div className="engine-canvas"><div className="engine-board"><img src={photo("engine-study")} alt="Front accessory drive of a Koenigsegg engine"/>
+        {details.map(({name,x,y},i)=><span key={name} data-shot={i} className="engine-pin engine-note" style={{left:x+"%",top:y+"%"}} aria-hidden="true">{i+1}<b>{name}</b></span>)}
+      </div></div>
+      <div className="engine-captions">{details.map(({name,copy},i)=><article key={name} className="engine-caption" data-shot={i}><small>0{i+1} / 03</small><h3>{name}</h3><p>{copy}</p></article>)}</div>
+    </div></section>;
+}
+
+const models=[["Jesko Attack","jesko-attack"],["CC850","cc850"],["Regera","regera"],["Gemera","gemera"]];
+export function ModelGallery(){
+  const root=useRef(null);
+  useGSAP(()=>{
+    const mm=gsap.matchMedia();
+    mm.add("(prefers-reduced-motion:no-preference) and (min-height: 480px)",()=>{
+      const rail=root.current.querySelector(".model-rail"),windowEl=rail.parentElement;
+      gsap.to(rail,{x:()=>Math.min(0,windowEl.clientWidth-rail.scrollWidth),ease:"none",scrollTrigger:{
+        trigger:root.current,start:"top top",end:"bottom bottom",scrub:true,invalidateOnRefresh:true
+      }});
+    });
+    return ()=>mm.revert();
+  },{scope:root});
+  function revealFocusedCard(event) {
+    if (!event.target.matches(":focus-visible") || !window.matchMedia("(prefers-reduced-motion:no-preference) and (min-height:480px)").matches) return;
+    const card=event.target.closest(".model-card"), rail=card.parentElement;
+    const travel=rail.scrollWidth-rail.parentElement.clientWidth;
+    if (travel <= 0) return;
+    const progress=Math.min(1,(card.offsetLeft-rail.firstElementChild.offsetLeft)/travel);
+    const section=root.current;
+    window.scrollTo({top:scrollY+section.getBoundingClientRect().top+progress*(section.offsetHeight-innerHeight),behavior:"instant"});
+  }
+  return <section id="photographs" className="model-gallery" ref={root}><div className="model-sticky">
+    <h2 className="tour-title">Model <em>gallery.</em></h2><div className="model-window"><div className="model-rail" onFocus={revealFocusedCard}>
+    {models.map(([name,slug])=><article key={slug} className="model-card"><img loading="lazy" src={photo("model-"+slug)} alt={name}/><div><h3>{name}</h3><a href={"https://www.koenigsegg.com/model/"+slug} aria-label={"Explore "+name}>Explore ↗</a></div></article>)}
+    </div></div></div></section>;
+}
+
+const awards=[["2010","Agera","Hypercar of the Year","agera"],["2022","Jesko","Hypercar of the Year","jesko"],["2023","CC850","Innovation of the Year","cc850"]];
+export function Awards(){
+  return <section id="awards" className="awards"><h2>Awards</h2><div className="award-wall">
+    {awards.map(([year,model,title,slug])=><figure key={year} className="award-card"><a href="https://www.koenigsegg.com/history" aria-label={model+", "+title+", "+year}><img loading="lazy" src={photo("award-"+slug)} alt={model}/><figcaption><small>Top Gear · {year}</small><strong>{title}</strong><span>{model}</span></figcaption></a></figure>)}
+    </div></section>;
+}
