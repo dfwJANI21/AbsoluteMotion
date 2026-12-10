@@ -42,22 +42,29 @@ export default function EngineeringStory() {
   useGSAP(() => {
     const mm = gsap.matchMedia();
     mm.add("(prefers-reduced-motion: no-preference)", () => {
-      const timeline = gsap.timeline({scrollTrigger: {
-        trigger: scope.current.querySelector(".air-story"), start: "top 83%", end: "bottom 52%", scrub: true,
-      }});
-      scope.current.querySelectorAll(".story-word, .detail-image").forEach((node, index) => {
-        const at = index * 0.055;
-        if (node.classList.contains("story-word")) {
-          timeline.from(node, { opacity: 0.19, duration: 0.34 }, at);
-        } else {
-          timeline.from(node, { y: 8, opacity: 0.55, duration: 0.42 }, at);
-          const logo = node.querySelector(".detail-wordmark");
-          if (logo) timeline.to(logo, { yPercent: -105, duration: 0.35 }, at + 0.3);
-          timeline.fromTo(node.querySelector("img"), { scale: 1.22 }, { scale: 1.02, duration: 1.05 }, at);
-        }
-      });
-      document.fonts.ready.then(() => { if (scope.current) ScrollTrigger.refresh(); });
-    });
+  const timeline = gsap.timeline({
+    scrollTrigger: {
+      trigger: scope.current.querySelector(".air-story"),
+      start: "top 96%",
+      end: "bottom 68%",
+      scrub: 0.3,
+      invalidateOnRefresh: true,
+    },
+  });
+  scope.current.querySelectorAll(".story-word, .detail-image").forEach((node, index) => {
+    // Front-load the first tokens so the opening line is lit as it enters.
+    const at = Math.pow(index / 100, 0.86) * 4.4;
+    if (node.classList.contains("story-word")) {
+      timeline.from(node, { opacity: 0.19, duration: 0.2 }, at);
+    } else {
+      timeline.from(node, { y: 6, opacity: 0.6, duration: 0.24 }, at);
+      const logo = node.querySelector(".detail-wordmark");
+      if (logo) timeline.to(logo, { yPercent: -105, duration: 0.22 }, at + 0.16);
+      timeline.fromTo(node.querySelector("img"), { scale: 1.22 }, { scale: 1.02, duration: 0.8 }, at);
+    }
+  });
+  document.fonts.ready.then(() => { if (scope.current) ScrollTrigger.refresh(); });
+});
     return () => mm.revert();
   }, { scope });
   return (

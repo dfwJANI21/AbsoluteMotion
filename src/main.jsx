@@ -12,7 +12,7 @@ import EngineeringStory from "./EngineeringStory";
 import ScrollFilm from "./ScrollFilm";
 import "@fontsource/michroma/latin-400.css";
 import "@fontsource/space-grotesk/latin-500.css";
-
+import StickerStrip from "./StickerStrip";
 import "@fontsource/space-mono/latin-400.css";
 import "./style.css";
 
@@ -347,9 +347,11 @@ function App() {
           <div className="blackout" aria-hidden="true" />
         </section>
         <EngineeringStory />
+        <StickerStrip />
         <GrandTour />
       </main>
     </>
   );
 }
+
 createRoot(document.getElementById("root")).render(<App />);

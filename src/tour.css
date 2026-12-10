@@ -1,4 +1,4 @@
-.bodywork,.powertrain,.nameplate {padding:clamp(64px,8vw,150px) var(--edge);}
+.bodywork,.powertrain,.nameplate {padding:clamp(36px,4vw,72px) var(--edge);}
 .bodywork {background:#111518;color:#edece5;}
 .tour-title,.legacy-type h2 {margin:0;font:300 clamp(52px,8.4vw,156px)/1 Manrope,sans-serif;letter-spacing:-.075em;}
 .tour-title em,.legacy-type em {font:400 1.12em/.9 "Instrument Serif",Georgia,serif;letter-spacing:-.045em;}
