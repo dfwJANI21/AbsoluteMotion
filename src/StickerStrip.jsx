@@ -49,7 +49,7 @@ function Row({ hidden }) {
             "--d": (i * 0.37).toFixed(2) + "s",
             "--dur": (3 + ((i * 7) % 5) * 0.34).toFixed(2) + "s",
             "--rot": (((i * 13) % 9) - 4) + "deg",
-            "--lift": (10 + ((i * 5) % 4) * 4) + "px",
+            "--lift": (50 + ((i * 5) % 4) * 4) + "px",
           }}
         >
           <Shape {...s} />
@@ -66,7 +66,7 @@ export default function StickerStrip() {
       const mm = gsap.matchMedia();
       mm.add("(prefers-reduced-motion: no-preference)", () => {
         const loop = gsap.to(scope.current.querySelector(".sticker-track"), {
-          xPercent: -50,
+          xPercent: -60,
           duration: 42,
           ease: "none",
           repeat: -1,
