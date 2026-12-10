@@ -138,6 +138,8 @@ function App() {
           });
         });
       }
+      
+      const outro = () => window.innerHeight * 1.35;
       const tween = gsap.to(cursor, {
         u: 3.58,
         ease: "none",
@@ -145,8 +147,9 @@ function App() {
         scrollTrigger: {
           trigger: root.current,
           start: "top top",
-          end: "bottom bottom",
+          end: `bottom bottom+=${outro()}`,
           scrub: true,
+          invalidateOnRefresh: true,
           onRefresh: paint,
         },
       });
@@ -175,7 +178,7 @@ function App() {
         {opening && <div className="opening-slate" role="status" aria-label="Loading Jesko film"><span className="slate-mark">J<span>/</span>A</span><i/></div>}
         <section id="film" className="journey" ref={root} aria-label="Jesko Absolut film">
           <div className="stage">
-            <img
+           <div className="stage-plate">  <img
               className="film-poster"
               src={media(reduced || failed ? chapters[active].poster : "start")}
               alt=""
@@ -188,6 +191,7 @@ function App() {
               />
             )}
             <div className="shade" />
+           </div>
             <header>
               <button className="wordmark" onClick={() => jump(0)}>
                 Absolute Motion
@@ -324,6 +328,7 @@ function App() {
               <span aria-hidden="true">↓</span>
             </button>
           </div>
+          <div className="blackout" aria-hidden="true" />
         </section>
         <EngineeringStory />
         <GrandTour />
