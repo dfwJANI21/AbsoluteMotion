@@ -13,6 +13,7 @@ const passages = [
   "past the rear wheels and along the extended tail.",
   { shot: "twin-fins" },
   "Two fins keep the car steady as the air leaves the body. Its drag coefficient is just 0.278.",
+  ,"break the air and fly like a JESKO ABSOLUTE.",
 ];
 
 function DetailImage({ shot, logo }) {

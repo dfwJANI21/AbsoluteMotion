@@ -1,7 +1,7 @@
 import React, { useRef } from "react";
 import { gsap } from "gsap";
 import { useGSAP } from "@gsap/react";
-import "./StickerStrips.css";
+import "./Stickers.css";
 
 const ghost = import.meta.env.BASE_URL + "media/ghost-sticker.jpg";
 

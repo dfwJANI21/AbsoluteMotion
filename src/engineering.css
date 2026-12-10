@@ -2,7 +2,7 @@
   background: #000;
   color: #fff;
   display: grid;
-  grid-template-columns: 22% 1fr;
+  grid-template-columns: 17% 70%;
   align-items: baseline;
   padding: clamp(80px, 12vw, 200px) var(--edge);
 }
@@ -18,7 +18,7 @@
   height: 7px;
   margin-right: 12px;
   border-radius: 50%;
-  background: #fff;
+  background: #000000;
 }
 .air-story {
   max-width: 26em;
