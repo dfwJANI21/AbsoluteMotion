@@ -38,7 +38,14 @@ a {
   outline-offset: 4px;
 }
 .journey {
-  height: 450svh;
+  height: 585svh; /* 450svh of film + 135svh of exhaust outro */
+}
+.stage-plate {
+  position: absolute;
+  inset: 0;
+  transform-origin: var(--exhaust, 50% 64%);
+  will-change: transform;
+  backface-visibility: hidden;
 }
 .stage {
   height: 100svh;
@@ -65,6 +72,22 @@ a {
     transparent 90%,
     #0d101530
   );
+}
+.blackout {
+  position: absolute;
+  inset: 0;
+  z-index: 9;
+  background: #000;
+  opacity: 0;
+  pointer-events: none;
+}
+.engineering-story {
+  padding-top: clamp(160px, 26vh, 320px);
+}
+@media (prefers-reduced-motion: reduce) {
+  .journey { height: 450svh; }
+  .stage-plate { transform: none; }
+  .blackout { display: none; }
 }
 header {
   position: absolute;

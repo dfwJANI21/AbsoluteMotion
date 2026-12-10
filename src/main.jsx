@@ -153,6 +153,22 @@ function App() {
           onRefresh: paint,
         },
       });
+      if (!reduced) {
+        // Camera pushes into the exhaust, lifts, then the frame goes pitch black.
+        gsap
+          .timeline({
+            scrollTrigger: {
+              trigger: root.current,
+              start: () => "bottom bottom+=" + outro(),
+              end: "bottom bottom",
+              scrub: 0.5,
+              invalidateOnRefresh: true,
+            },
+      })
+    .to(".stage-plate", { scale: 2.9, yPercent: -15, ease: "power2.in", duration: 1 }, 0)
+    .to(".stage header, .next-shot", { autoAlpha: 0, duration: 0.22 }, 0)
+    .to(".blackout", { opacity: 1, ease: "power2.in", duration: 0.55 }, 0.34);
+  }
       trigger.current = tween.scrollTrigger;
       paint();
       return () => {
