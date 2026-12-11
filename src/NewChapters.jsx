@@ -37,7 +37,7 @@ export function EngineStudy() {
         labels.forEach(node => { node.hidden = Number(node.dataset.shot) !== active; });
       };
       const tween=gsap.to(progress,{shot:2.6,ease:"none",onUpdate:render,scrollTrigger:{
-        trigger:root.current,start:"top top",end:"bottom bottom",scrub:true,onRefresh:render
+        trigger:root.current,start:"top 150",end:"bottom bottom",scrub:true,onRefresh:render
       }});
       render();
       return ()=>{tween.kill();labels.forEach(n=>n.hidden=false);};
@@ -61,7 +61,7 @@ export function ModelGallery(){
     mm.add("(prefers-reduced-motion:no-preference) and (min-height: 480px)",()=>{
       const rail=root.current.querySelector(".model-rail"),windowEl=rail.parentElement;
       gsap.to(rail,{x:()=>Math.min(0,windowEl.clientWidth-rail.scrollWidth),ease:"none",scrollTrigger:{
-        trigger:root.current,start:"top top",end:"bottom bottom",scrub:true,invalidateOnRefresh:true
+        trigger:root.current,start:"top =100",end:"bottom bottom",scrub:true,invalidateOnRefresh:true
       }});
     });
     return ()=>mm.revert();
