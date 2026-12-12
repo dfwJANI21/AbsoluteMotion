@@ -1,4 +1,4 @@
-import React, { useRef } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import { gsap } from "gsap";
 import { useGSAP } from "@gsap/react";
 import { EngineStudy, ModelGallery, Awards } from "./NewChapters";
@@ -53,14 +53,46 @@ function Bodywork() {
 }
 
 function Legacy() {
-  return <section id="legacy" className="nameplate">
-    <div className="legacy-type"><p className="tour-label">Ängelholm, Sweden</p><h2>The name<br/><em>Jesko.</em></h2>
-      <p>Christian von Koenigsegg named the car after his father, Jesko, who supported the company in its early years.</p></div>
-    <figure className="legacy-photo"><img src={image("bridge")} alt="A silver Jesko Absolut beside the Golden Gate Bridge" loading="lazy"/>
-      <div className="legacy-mask" aria-hidden="true"><span style={{backgroundImage:"url(" + image("bridge") + ")"}}>Jesko.</span></div>
-      <figcaption>Koenigsegg Jesko Absolut</figcaption></figure>
-    <a className="replay-film" href="#film">Replay the film <span aria-hidden="true">↑</span></a>
-  </section>;
+  const video = useRef(null);
+  const [motion, setMotion] = useState(
+    () => !window.matchMedia("(prefers-reduced-motion: reduce)").matches,
+  );
+
+  useEffect(() => {
+    const film = video.current;
+    if (!motion) {
+      film.pause();
+      return;
+    }
+    const observer = new IntersectionObserver(([entry]) => {
+      if (entry.isIntersecting) film.play().catch(() => {});
+      else film.pause();
+    }, { threshold: 0.2 });
+    observer.observe(film);
+    return () => {
+      observer.disconnect();
+      film.pause();
+    };
+  }, [motion]);
+
+  return (
+    <footer id="legacy" className="nameplate">
+      <video ref={video} className="legacy-film" aria-hidden="true" muted loop playsInline
+        preload="none" poster={image("footer-drive")}
+        src={import.meta.env.BASE_URL + "media/footer-drive.mp4"} />
+      <div className="legacy-type">
+        <p className="tour-label">Ängelholm, Sweden</p>
+        <h2>The name<br/><em>Jesko.</em></h2>
+        <p>Christian von Koenigsegg named the car after his father, Jesko, who supported the company in its early years.</p>
+      </div>
+      <div className="legacy-controls">
+        <a className="replay-film" href="#film">Replay the film <span aria-hidden="true">↑</span></a>
+        <button type="button" onClick={() => setMotion(!motion)}>
+          {motion ? "Pause background video" : "Play background video"}
+        </button>
+      </div>
+    </footer>
+  );
 }
 
 export default function GrandTour() {
@@ -84,11 +116,6 @@ export default function GrandTour() {
           },
         });
       });
-      gsap.fromTo(".legacy-mask", {clipPath:"inset(0% 0 0)"}, {
-        clipPath:"inset(100% 0 0)", ease:"power1.inOut",
-        scrollTrigger:{trigger:".legacy-photo",start:"top 82%",end:"center 58%",scrub:true}
-      });
-      gsap.fromTo(".legacy-photo img",{scale:1.16,yPercent:-3},{scale:1,yPercent:0,ease:"none",scrollTrigger:{trigger:".legacy-photo",start:"top bottom",end:"center 45%",scrub:true}});
     });
     return ()=>mm.revert();
   },{scope:root});

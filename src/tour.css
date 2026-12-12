@@ -2,7 +2,7 @@
 .bodywork {background:#111518;color:#edece5;}
 .tour-title,.legacy-type h2 {margin:0;font:300 clamp(52px,8.4vw,156px)/1 Manrope,sans-serif;letter-spacing:-.075em;}
 .tour-title em,.legacy-type em {font:400 1.12em/.9 "Instrument Serif",Georgia,serif;letter-spacing:-.045em;}
-.tour-label,.dial-axis,.legacy-photo figcaption {font:400 11px/1.4 "Space Mono",monospace;letter-spacing:.06em;text-transform:uppercase;}
+.tour-label,.dial-axis {font:400 11px/1.4 "Space Mono",monospace;letter-spacing:.06em;text-transform:uppercase;}
 .study-layout {display:grid;grid-template-columns:minmax(0,1.65fr) minmax(0,1fr);gap:7vw;margin-top:5vw;}
 .study-plates {position:sticky;top:12svh;height:76svh;overflow:hidden;background:#0a0d0e;}
 .study-layer {position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:48% center;}
@@ -26,11 +26,45 @@
 .power-copy {min-height:12em;}
 .power-copy p {margin-top:18px;}
 #specs .spec-data > a {display:inline-block;margin-top:24px;}
-.nameplate {color:#fff;background:#000;display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:3vw 5vw;align-items:center;}
+.nameplate {
+  position: relative;
+  isolation: isolate;
+  color: #fff;
+  background: #000;
+  min-height: 82svh;
+  display: grid;
+  align-content: end;
+  gap: clamp(24px, 5vh, 64px);
+}
+.legacy-film, .nameplate::before {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -1;
+}
+.legacy-film {object-fit: cover;}
+.nameplate::before {
+  content: "";
+  z-index: 0;
+  pointer-events: none;
+  background: linear-gradient(180deg, #0001, #0004 40%, #000e 100%),
+    linear-gradient(90deg, #0009, transparent 75%);
+}
+.legacy-type, .legacy-controls {position: relative;}
+.legacy-controls {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 12px 32px;
+}
+.legacy-controls button {
+  color: inherit;
+  font: inherit;
+  border-bottom: 1px solid #ffffff70;
+  padding: 10px 0;
+}
 .legacy-type h2 {margin:25px 0;}
-.legacy-photo {position:relative;overflow:hidden;aspect-ratio:1.12;}
-.legacy-photo img {width:100%;height:100%;object-fit:cover;}
-.legacy-photo figcaption {position:absolute;bottom:0;left:0;padding:30px 18px 15px;width:100%;background:linear-gradient(transparent,#111c);}
 .replay-film {justify-self:start;border-bottom:1px solid #ffffff70;padding:10px 0;}
 .replay-film span {margin-left:24px;}
 @media (min-width:761px) and (min-height:550px) and (prefers-reduced-motion:no-preference) {
@@ -44,22 +78,17 @@
  .study-crop img {object-fit:cover;}
 }
 @media (max-width:760px) {
- .power-layout,.nameplate {grid-template-columns:minmax(0,1fr);gap:36px;}
+ .power-layout {grid-template-columns:minmax(0,1fr);gap:36px;}
  .power-layout {margin-top:38px;}
  .power-copy {min-height:9em;}
  .dial-number {font-size:clamp(70px,16vw,112px);}
- .legacy-photo {aspect-ratio:1.44;}
 }
 @media (prefers-reduced-motion:reduce) {
  .study-crop img {transform:none;}
 }
-.legacy-mask {position:absolute;inset:0;display:grid;place-items:center;background:#ece9de;}
-.legacy-mask span {font:300 clamp(70px,14vw,260px)/1 Manrope,sans-serif;letter-spacing:-.09em;background-position:center;background-size:cover;background-clip:text;color:transparent;}
-@media (prefers-reduced-motion:reduce) {.legacy-mask {display:none;}}
 .bodywork,.nameplate {background:#000;color:#fff;}
 .powertrain,.contact-sheet,#specs {background:#fff;color:#090909;}
 .powertrain {border-bottom:1px solid #bbb;}
-.legacy-mask {background:#fff;}
 .study-plates {background:#000;}
 .study-crop img {object-fit:cover;}
 .study-crop picture {display:block;height:100%;}

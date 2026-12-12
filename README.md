@@ -38,4 +38,4 @@ Source code lives in `src/`, and local photos and video live in `public/media/`.
 
 ## Credits
 
-Vehicle information and model photography are sourced from [Koenigsegg](https://www.koenigsegg.com/model/jesko-absolut). Award references are drawn from [Koenigsegg’s history](https://www.koenigsegg.com/history). The opening film and Powertrain photograph were supplied for the project.
+Vehicle information and model photography are sourced from [Koenigsegg](https://www.koenigsegg.com/model/jesko-absolut). Award references are drawn from [Koenigsegg’s history](https://www.koenigsegg.com/history). The opening film and Powertrain photograph were supplied for the project. The footer pairs excerpts from the opening film with [Transalpina aerial footage on Pexels](https://www.pexels.com/video/dn67c-transalpina-18921613/).
