@@ -191,7 +191,7 @@ function App() {
   return (
     <>
       <main className={opening?"is-loading":"is-ready"}>
-        {opening && <div className="opening-slate" role="status" aria-label="Loading Jesko film"><span className="slate-mark">J<span>/</span>A</span><i/></div>}
+        {opening && <div className="opening-slate" role="status" aria-label="Loading Jesko film"><span className="slate-lens" aria-hidden="true"><img src={media("start")} alt="" /></span><span className="slate-title" aria-hidden="true"><span>Koenigsegg</span>Jesko Absolut</span><span className="slate-progress" aria-hidden="true" /></div>}
         <section id="film" className="journey" ref={root} aria-label="Jesko Absolut film">
           <div className="stage">
            <div className="stage-plate">  <img
