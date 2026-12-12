@@ -71,6 +71,19 @@ export default function GrandTour() {
       root.current.querySelectorAll(".tour-title, .legacy-type h2, .study-note h3, .study-note p").forEach(node=>{
         gsap.from(node,{y:24,opacity:0.15,ease:"power2.out",scrollTrigger:{trigger:node,start:"top 96%",end:"top 73%",scrub:true}});
       });
+      root.current.querySelectorAll(".award-card, .model-card").forEach(card => {
+        gsap.from(card.querySelector("img"), {
+          clipPath: "inset(100% 0 0 0)",
+          scale: 1.04,
+          duration: .8,
+          ease: "power3.out",
+          scrollTrigger: {
+            trigger: card.closest(".model-gallery") || card,
+            start: "top 88%",
+            once: true,
+          },
+        });
+      });
       gsap.fromTo(".legacy-mask", {clipPath:"inset(0% 0 0)"}, {
         clipPath:"inset(100% 0 0)", ease:"power1.inOut",
         scrollTrigger:{trigger:".legacy-photo",start:"top 82%",end:"center 58%",scrub:true}
